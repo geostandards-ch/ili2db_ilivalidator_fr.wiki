@@ -1,0 +1,136 @@
+ifdef::env-github[]
+:imagesdir: https://github.com/geostandards-ch/ili2db_ilivalidator_de/wiki/images
+endif::[]
+
+_ilivalidator_ ist ein Programm, das die Übereinstimmung von Daten im INTERLIS-Format (.itf oder .xtf) mit einem INTERLIS-Modell (.ili) validieren kann. Es wurde wie _ili2db_ von der Firma Eisenhut Informatik AG entwickelt.
+
+Die Benutzeroberfläche des _ilivalidator_ ist anwenderfreundlich und gegenüber der Befehlszeilen-Schnittstelle vorzuziehen. Aus diesem Grund stützen wir unsere Dokumentation ausschliesslich auf das ilivalidator-GUI.
+
+== ilivalidator-GUI
+Um das INTERLIS Validator-GUI zu starten, doppelklicken Sie einfach auf die heruntergeladene .jar-Datei. Zum Beispiel "ilivalidator-1.11.12.jar".
+
+Um die GUI auf Deutsch zu haben, müssen Sie den folgenden Kommando verwenden:
+
+----
+java -Duser.language=de -jar ilivalidator-1.11.12.jar
+----
+
+Folgendes Fenster erscheint:
+
+image::ilivalidator_1_de.PNG[]
+
+Auf der Benutzeroberfläche finden wir die folgenden Felder:
+
+[width="95%",cols="1,2",options="header"]
+|=========================================================
+|Feld |Erklärung
+
+|Datendatei|Die zu validierende .itf- oder .xtf-Datei
+|Datenumfang vollständig|Hiermit wird angegeben, ob das Tool externe Referenzen finden soll.
+|Modellnamen|Das oder die Modelle, die zur Validierung der Daten verwendet werden sollen. Wenn dieses Feld leer gelassen wird, sucht das Tool nach den angegebenen Modellen in der Datendatei. Es sucht: im selben Ordner, im Stammordner des Tools und online.
+|Log-Datei|Falls gewünscht, kann ein Pfad angegeben werden, um eine Logdatei der Validierung zu erzeugen.
+|Xtflog-Datei|Ähnlich wie oben, aber die Logdatei wird im INTERLIS-Format (.xtf) erstellt. Die Struktur dieser INTERLIS-Datei wird hier festgelegt: https://github.com/claeis/ilivalidator/blob/master/docs/ilivalidator.rst#modell-iliverrors
+|Konfigurationsdatei|Es ist möglich, eine .ini-Konfigurationsdatei bereitzustellen, die angibt, welche Validierungen durchgeführt und welche ausgelassen werden sollen.
+|Grosses weisses Fenster unten|In diesem Fenster werden das Log und das Ergebnis der Validierung angezeigt.
+|=========================================================
+
+
+== Einfache Prüfung
+
+Im folgenden Beispiel möchten wir überprüfen, ob die Transfer-Datei _Auengebiete_KB1.xtf_ mit dem Modell _Auengebiete_KB1.ili_ übereinstimmt. Wir konfigurieren die Benutzeroberfläche wie folgt:
+
+image::ilivalidator_2_de.PNG[]
+
+Beachten Sie, dass das Feld _Modellnamen_ leer gelassen wird, da unser Modell in der .xtf-Datei referenziert wird:
+
+image::Image-221121-041514.921.png[]
+
+Bitte beachten Sie auch, dass sich dieses Modell im selben Ordner wie unsere Transfer-Datei befindet. Dies ist eine Voraussetzung:
+
+image::Image-221121-041704.555.png[]
+
+Wir starten die Überprüfung mit einem Klick auf "validieren". Wir sehen, dass das Tool das Modell gefunden hat:
+
+image::Image-221121-041616.739.png[]
+
+=== Transfer-Datei ohne Fehler
+
+Die Schlusszeile “Info: ... validation done” weist darauf hin, dass der Validierungsprozess abgeschlossen ist und kein Fehler gefunden wurde:
+
+image::Image-221121-041858.658.png[]
+
+=== Transfer-Datei mit Fehlern
+
+Die Schlusszeile “Info: ... validation failed” weist darauf hin, dass der Validierungsprozess abgeschlossen ist und Fehler gefunden wurden:
+
+Im Folgenden zeigen wir einige Logzeilen/Fehlermeldungen, die anzeigen, dass die Transfer-Datei nicht vollständig korrekt ist.
+
+[width="95%",cols="1a,2a",options="header"]
+|=========================================================
+|Datei |Resultat
+
+|image::Image-291121-051303.397.png[]
+|
+image::Image-291121-051044.839.png[]
+
+Das Objekt _RefObjBlattError_ existiert nicht im Modell weshalb der _ilivalidator_ ein Fehler ausgibt.
+|
+image::Image-291121-051603.009.png[]
+|
+image::Image-291121-051617.181.png[]
+
+Die eindeutige Kennung wird nicht eingehalten.
+|
+image::Image-291121-052035.324.png[]
+|
+image::Image-291121-052045.850.png[]
+
+Der Wert des Attributs wird nicht erkannt. Ilivalidator weist ihn zurück.
+|
+image::Image-291121-052337.140.png[]
+|
+image::Image-291121-052421.629.png[]
+
+Ein obligatorisches Attribut kann nicht leer gelassen werden.
+
+
+
+|=========================================================
+
+
+
+Wenn Fehler festgestellt werden, gibt das Log einige Details über ihre Gründe und ihren Standort an.
+
+== Log File
+
+Um eine Logdatei zu erzeugen, muss mindestens eines der Felder _Log-Datei_ oder _Xtflog-Datei_ ausgefüllt werden.
+
+image::ilivalidator_3_de.PNG[]
+
+Die Logdateien sind nach Abschluss der Validierung im angegebenen Ordner verfügbar:
+
+image::ilivalidator_4_de.PNG[]
+
+== Datenumfang vollständig
+
+Wenn das Feld _Datenumfang vollständig_ aktiviert ist, werden externe Referenzen berücksichtigt, die beispielsweise in einer xml-Datei gespeichert sind. Diese Datei muss vorhanden sein, sonst kann das Tool die Daten nicht validieren und es folgt eine entsprechende Fehlermeldung.
+
+image::ilivalidator_5_de.PNG[]
+
+== Optionen
+Mit dem Tool können wir über die Menüleiste auf die folgenden Optionen zugreifen:
+
+image::Image-221121-050604.652.png[]
+
+Optionen, die "(ITF)" enthalten, beziehen sich nur auf INTERLIS 1.
+
+Es gibt drei Optionen, die eine weniger intensive Prüfung ermöglichen:
+
+* Die aktivierte Option _Multiplizität nicht prüfen_ ermöglicht es, Fehler bezüglich der Eindeutigkeit von IDs zu ignorieren.
+* Die aktivierte Option _CONSTRAINTs nicht prüfen_ bewirkt, dass die INTERLIS-Constraints des Modells nicht geprüft werden. Beispiel: der Wert von Attribut A muss im Bereich X liegen wenn Attribut B den Wert Y hat? 
+* Die aktivierte Option _AREA-Topologie nicht prüfen_ verhindert die Überprüfung der Topologie von AREA-Geometrien.
+
+
+Die anderen sind komplex und würden den Rahmen dieser Dokumentation überschreiten. Für weitere Informationen sollte man sich an den Hersteller des Tools wenden:
+
+https://github.com/claeis/ilivalidator/blob/master/docs/ilivalidator.rst[ilivalidator-Dokumentation]

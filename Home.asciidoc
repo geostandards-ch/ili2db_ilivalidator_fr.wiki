@@ -1,0 +1,22 @@
+Dieses Handbuch dient der Erklärung und Illustration der INTERLIS Tools-Familie _ili2db_ und dem INTERLIS Tool _ilivalidator_.
+
+Im ersten Kapitel werden die notwendigen INTERLIS Grundlagen erklärt, so beispielsweise wie ein INTERLIS Modell aufgebaut ist und wie man dieses lesen kann. 
+Im zweiten und dritten Kapitel werden die wichtigsten Elemente vorgestellt, die den Einstieg in die Arbeit mit den ili2db-Tools ermöglichen. 
+In den darauffolgenden Kapiteln werden die wichtigsten Anwendungsfällen des Werkzeuges _ili2gpkg_ (eines der Tools aus der _ili2db_ Toolsfamilie) dokumentiert wie beispielsweise:
+
+
+ *	Ein Datenbankschema aus einem INTERLIS Modell erstellen
+ *	Daten aus einer Transferdatei  in eine bestehende Datenbank importieren
+ *	Daten aus einer Datenbank in eine Transferdatei exportieren
+
+Das Tool _ilivalidator_ wird ebenfalls dokumentiert welches dem Benutzer erlaubt, eine INTERLIS Transferdatei gemäss einem INTERLIS Model zu überprüfen.
+
+*WICHTIG*: Als hilfreicher Einstiegspunkt in dieses Handbuch dient ein Entscheidungsbaum, mit dem der Nutzer einfach feststellen kann, wo er in seinem Arbeitsprozess steht und in welchem Kapitel er weiterführende Information zu den noch anstehenden Prozessschritten bekommt:
+
+https://app.diagrams.net/?lightbox=1&edit=_blank#Uhttps%3A%2F%2Fgithub.com%2Fgeostandards-ch%2Fili2db_ilivalidator_de%2Fwiki%2FdecisionTree.drawio[Link - Entscheidungsbaum]
+
+Unter den jeweiligen Subkapitels unter “Konkretes Beispiel” können die Tools anhand der Testbeispiele getestet werden.
+
+INTERLIS-Begriffe und Definitionen können im offiziellen Glossar nachgeschlagen werden:
+
+https://www.interlis.ch/download/interlis2/ili23_glossar_d.pdf[Link - INTERLIS Glossar]

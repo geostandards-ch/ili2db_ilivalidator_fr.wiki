@@ -1,0 +1,28 @@
+ifdef::env-github[]
+:imagesdir: https://github.com/geostandardsch/rezepte/wiki/images
+endif::[]
+
+In diesem Kapitel werden die Bausteine eines INTERLIS Modelles beschrieben, die notwendig sind für den Gebrauch der INTERLIS Tools.
+
+== Allgemeines
+
+INTERLIS ist eine Datenbeschreibungssprache und ein Transferformat, welches in der Schweiz für den Austausch von Geodaten genutzt wird. Es wurde definiert, um den Datenaustausch zwischen mehreren GIS-Nutzern nach einem vorgegebenen Datenmodell zu regeln. Es handelt sich um einen offenen Standard, der auf dem XML-Format basiert.
+
+INTERLIS gibt es in zwei Hauptversionen, nämlich INTERLIS 1 und INTERLIS 2, wobei Letztere die aktuelle Version ist. Die im Folgenden beschriebenen INTERLIS Tools unterstützen sowohl INTERLIS 1 als auch INTERLIS 2 (auf INTERLIS 1 wird in dieser Dokumentation nicht weiter eingegangen).
+
+Für den Datentransfer besteht INTERLIS aus zwei Dateien:
+
+ * eine *Modelldatei* (*.ILI), die das Datenmodell für die Beschreibung des Datenschemas enthält,
+ * eine *Transferdatei* (*.XTF) mit den eigentlichen Daten, die wiederum nach dem entsprechenden Modell strukturiert sein müssen.
+
+In gewissen Datensätzen gibt es auch noch eine oder mehrere Kataloge-Dateien (*.XML). Diese enthalten zum Beispiel Wertelisten sowie deren Beschreibung in verschiedenen Sprachen.
+
+Für die Anwendung dieses Handbuches wird das grundlegende Verständnis von INTERLIS vorausgesetzt. Weitere Informationen finden sich auf der Website von INTERLIS im Bereich https://www.interlis.ch/dokumentation/interlis-2[Dokumentation].
+
+== INTERLIS 2, eine objektorientierte Sprache
+Da INTERLIS 2 eine objektorientierte Sprache ist, können Objekte bzw. Modelle nicht nur importiert werden sondern durch Vererbung auch erweitert werden.
+
+ * Modelle können importiert werden («IMPORTS»). Mit diesem Import können Objekte, die in einem anderen Modell definiert sind, importiert und gebraucht werden.
+ * Objekte können auch erweitert werden («EXTENDS»). Mit der Erweiterung eines Objektes ist es möglich Eigenschaften zu erben, die in einem anderen Objekt definiert wurden. So kann zum Beispiel eine Klasse Attribute erben, die in einer anderen Klasse definiert wurden.
+
+Dies bedeutet, dass eine 1:1-Übersetzung zwischen einem INTERLIS-Modell und einem relationalen Schema nicht immer möglich ist.

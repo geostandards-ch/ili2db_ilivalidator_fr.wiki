@@ -1,0 +1,37 @@
+ifdef::env-github[]
+:imagesdir: https://github.com/geostandards-ch/ili2db_ilivalidator_de/wiki/images
+endif::[]
+
+== Technische Voraussetzungen
+
+_ili2db_ und _ilivalidator_ sind in Java entwickelt, weshalb für ihre Gebrauch eine installierte Java-Umgebung (Java Runtime Environment) nötig ist. Diese muss mindestens der Version 1.6 oder neuer entsprechen. Das Java Runtime Environment kann über den folgenden Link gratis auf der Java Website heruntergeladen werden: http://www.java.com/
+
+NOTE: Um zu prüfen, ob Java auf Ihrem System installiert ist, öffnen Sie ein Terminalfenster und geben nachfolgenden Befehl ein:
+`java -version`
+
+
+
+Zwei der drei _ili2db_ Tools brauchen auch noch zusätzliche Software für die erfolgreiche Benutzung:
+
+ * Das _ili2fgdb_ Tool braucht Visual Studio 2015 C++ Laufzeitkomponenten. Diese können heruntergeladen und installiert werden: https://www.microsoft.com/de-ch/download/details.aspx?id=48145 Bitte achten Sie bei der Installation, dass Sie die Bit-Version entsprechend Ihrem Betriebssystem verwenden (32 oder 64-bit).
+ * Beim _ili2_pg_ Tool muss mindestens PostreSQL 8.3 mit der PostGIS 1.5 Erweiterung vorhanden sein.
+ * Das _ili2gpkg_ Tool braucht keine weiter Software.
+
+NOTE: _ili2fgdb_ ist unter Linux/MacOS nicht lauffähig.
+
+== Installation _ili2db_
+
+Das gewünschte Tool (_ili2pg_, _ili2fgdb_, oder _ili2gpkg_) kann von der folgenden INTERLIS Webpage heruntergeladen werden: https://www.interlis.ch/downloads/ili2db. Auf dieser Seite werden stets die neusten Versionen der Tools bereitgestellt.
+
+image::4_getting_started-ili2dbwebsite.png[]
+
+Nach dem Download muss das Tool in einen gewünschten Ordner entpackt werden. Danach ist das Tools bereits einsatzfähig.
+
+image::4_getting_started-extractili2db.png[]
+
+== Installation _ilivalidator_
+
+Das Tool ilivalidator kann von der folgenden INTERLIS Webpage heruntergeladen werden: https://www.interlis.ch/en/downloads/ilivalidator. Auf dieser Seite werden stets die neusten Versionen der Tools bereitgestellt. Nach dem Download und dem Entpacken des Tools ist der ilivalidator sofort einsatzbereit.
+
+Die offizielle Dokumentation liegt im GitHub des Entwicklers:
+https://github.com/claeis/ilivalidator/blob/master/docs/ilivalidator.rst

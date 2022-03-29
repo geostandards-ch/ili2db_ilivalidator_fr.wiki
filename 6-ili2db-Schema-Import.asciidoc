@@ -1,0 +1,419 @@
+ifdef::env-github[]
+:imagesdir: https://github.com/geostandards-ch/ili2db_ilivalidator_de/wiki/images
+endif::[]
+
+Dieses Kapitel beschreibt das Schema-Import Tool von ili2db. Dieses Tool wird hauptsächlich verwendet, um ein INTERLIS Schema in eine Datenbank zu importieren.
+
+Die konkreten Beispiele werden mit dem Tool _ili2gpkg_ illustriert, d. h. bezüglich des Imports von Schema im Geopackage-Format. Eventuelle Besonderheiten der beiden anderen Werkzeuge (_ili2gdb, ili2pg_) werden in speziellen Hinweisen erläutert.
+
+Der Inhalt und Komplexitätsgrad des Modelles entscheidet ob ein einfacher Import genügt oder ein komplexer Import nötig ist.
+
+== Einfacher Import
+
+Unter einem “Einfachen Import” verstehen wir hier, dass das Schema-Import-Tool mit allen Standardeinstellungen verwendet wird.
+
+Der einfachste Schema-Import liest das INTERLIS Modell und erstellt auf dessen Grundlage die Tabellen in der (Geo-)Datenbank. Falls die Geodatabase noch nicht besteht, wird diese vorher erzeugt. Das Tool braucht neben dem INTERLIS Modell noch die zwei folgenden Parameter:
+
+----
+--schemaimport: Dieser Parameter veranlasst, dass ein Schema in der Datenbank erstellt wird
+--dbfile: Dieser Parameter enthält den Pfad zur (Geo-)Datenbank 
+----
+
+*Konkretes Beispiel: öffnen Sie die Kommandozeile und passen Sie die Pfade im folgenden Code an. In diesem Kapitel wird das Modell ili Level 1 verwendet:*
+
+----
+java -jar ili2gpkg-4.6.0.jar --schemaimport --dbfile <path/geodatabase.gdb> <path/ilimodel.ili>
+----
+
+*Führe den Code aus*
+
+Das Tool wird die Tabellen erstellen, wenn sie noch nicht existieren.
+
+[width="95%",cols="1a,1a",options="header"]
+|=========================================================
+|Quelle |Resultat
+
+|INTERLIS Modell _Auengebiete_KB1_. Wir haben hier zwei Domänen, zwei Klassen sowie eine Assoziation.
+
+image::Image-271021-031402.279.png[]
+|
+
+*Öffne die Database und kontrolliere das Resultat*
+
+Die verschiedenen Tabellen können z.B. in QGIS geöffnet werden. In diesem Fall wurden zwei Tabellen kreiert. Die Tabellen _Auengebiet_Teilobjekt_KB1_ und _Auengebiet_KB1_ entsprechen den Klassen aus dem INTERLIS Modell.
+
+Tabellen generiert im gpkg File für ili Level 1:
+
+image::Image-191021-094011.710.png[]
+
+Die Tabellen _T_ILI2DB_* wurden automatisch kreiert und dienen dazu INTERLIS Metadaten zu speichern.
+
+|=========================================================
+
+
+==== ili2pg Besonderheit
+
+Es gibt eine Besonderheit, die nur für PostGIS gilt. Wenn das Tool _ili2pg_ verwendet wird, müssen der Benutzer und das Passwort der Datenbank angegeben werden. Dafür werden die folgenden Parameter verwendet:
+
+`+--dbusr+` und `+--dbpwd+`
+
+Ferner muss anstelle der Zieldatei die Postgres-Datenbank angegeben werden, dies geschieht mit dem Parameter `+--dbdatabase+`.
+
+Beispiel:
+
+----
+java -jar ili2pg.jar --schemaimport --dbdatabase <dbName> --dbusr <User> --dbpwd <Passwort> <path/ilimodel.ili>
+----
+
+== Komplexer Import
+
+Unter einem komplexen Import verstehen wir hier, wenn nicht nur Tabellen importiert werden müssen, sondern auch weitere INTERLIS-Elemente wie Domainen, Strukturen, Beziehungen etc. Der Import erfolgt auf ähnliche Weise wie beim einfachen Beispiel (siehe oben). Dies ist immer noch der einfachste Weg, ein Schema zu importieren, aber das Schema ist komplexer.
+
+*Konkretes Beispiel: öffnen Sie wenn nötig die Kommandozeile und passen Sie die Pfade im folgenden Code an. In diesem Kapitel wird das Modell ili Level 2 verwendet:*
+----
+java -jar ili2gpkg-4.6.0.jar --schemaimport --dbfile <path/geodatabase.gpkg> <path/ilimodel.ili>
+----
+
+Das Import-Log sollte mit "...done" enden.
+
+[width="95%",cols="a,a",options="header"]
+|=========================================================
+|Quelle |Resultat
+
+|image::image857.png[]
+|
+
+*Das Ergebnis wird in die geopackage importiert.*
+
+Tabellen werden generiert im gpkg File für ili Level 2:
+
+image::Image-191021-094401.425.png[]
+
+|=========================================================
+
+Hinweis: Wenn die gpkg nicht vorhanden war, wird sie erstellt. Wenn sie existierte, wird sie ergänzt; in einer bereits bestehenden Datenbank werden somit keine Daten gelöscht.
+
+Wir sehen im Ergebnis, dass mehr Tabellen erstellt worden sind als im einfachen Beispiel weiter oben. Diese Tabellen stammen zum einen beispielsweise aus einem Modell, welches wegen seinen Wertelisten mitimportiert wurde. Im Beispiel weiter unten wird beispielsweise die Codeliste für Auengebiete importiert:
+
+image::7_ili2fgdb-5db16.png[]
+
+Die Herkunft dieser neuen Tabellen wird hier erklärt:
+
+[width="75%",cols="a,a",options="header"]
+|=========================================================
+|Tabelle |Herkunft
+
+|multilingualtext| Model _LocalisationCH_V1_
+|localisedtext| Struktur Element in _LocalisationCH_V1_
+|typ_catalogue| Klasse definiert im Model _Auengebiete_Codelisten_V1_1_, erweitert  _CatalogueObjects_V1.Catalogues.Item_
+|typ_catref| Klasse definiert im Model _Auengebiete_Codelisten_V1_1_, referenziert  _typ_catalogue_
+|multilingualmtext|Benutzt im Objekt _BasisObjekt.Mutationsgrund_. Im _LocalisationCH_V1_ definiert.
+|localisedMText|Ist benutzt im _multilingualmtext_, wie im _LocalisationCH_V1_ definiert.
+|polygonstructure|Struktur ist definiert im Model _Auengebiete_KB2_, ist basiert auf polygon von Model _GeometryCHLV95_V1_
+|amultipolygon|Diese Tabelle repräsentiert ein Multipolygon. Sie ist ein Zwischending zwischen der Tabelle _polygonstructure_ und _auengebiet_teilobjekt_kb2_.
+
+|=========================================================
+
+Zum anderen stammen zusätzliche Tabellen beispielsweise aus Ergänzungen/Erweiterungen des Beispielmodelles weiter oben. Dies ist der Fall für die Klasse _BasisObjekt_, die durch die Klasse _Auengebiet_KB2_ erweitert wird.
+
+=== Domänenimport
+
+Beim Schema-Import besteht die Option neben dem Datenbank Schema auch noch zusätzliche Tabellen zu importieren, welche Domänen enthalten. 
+Im Folgenden werden wir ein einfaches Beispiel eines Domänen-Importes vorstellten und verweisen für weiterführende Information zum Importieren von Domänen auf die ausführliche Dokumentation: https://github.com/claeis/ili2db/blob/master/docs/ili2db.rst#aufz%C3%A4hlungen
+
+Mit der folgenden Option kann eine Tabelle pro Domäne erstellt werden:
+
+----
+--createEnumTabs
+----
+
+Zum Beispiel:
+
+----
+java -jar ili2gpkg.jar --schemaimport --createEnumTabs --dbfile Level1_auengebiete_enumT.gpkg Auengebiete_KB1.ili
+----
+
+[width="95%",cols="a,a",options="header"]
+|=========================================================
+|Quelle |Resultat
+
+|
+Die Werten von DesignationType und IUCNCategory:
+
+image::Image-271021-032304.245.png[]|
+
+"designationtype" und "iucncategory" sind Domäne im ili File und werden als Tabelle modeliert:
+
+image::Image-191021-095248.368.png[]
+
+
+
+Diese Tabellen werden mit Werten aus den Domänen gefüllt.
+
+Resulat im GPKG für DesignationType:
+
+image::Image-191021-095435.407.png[]
+
+|=========================================================
+
+
+
+==== ili2fgdb Besonderheit
+Die Übertragung von Domänen von INTERLIS in die ESRI-Welt kann nicht direkt erfolgen, sondern muss über Tabellen geschehen, die anschliessend in ArcGIS zu Domänen konvertiert werden. Die Option Domänen-Import des Tool _ili2fgdb_ erstellt somit einzig Tabellen, die anschliessend für die Arbeit in ArcGIS z. B. für die Erzeugung von Domänen verwendet werden können (siehe https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/table-to-domain.htm).
+
+=== Association
+
+Beim Schema-Import besteht die Option neben dem Datenbank Schema auch noch Beziehungen zwischen Objekten von Tabellen zu definieren. Solche Beziehungen werden ebenfalls im INTERLIS-Modell definiert. Im folgenden Beispiel ist die Kardinalität zwischen _Auengebiet_Teilobjekt_ und _Auengebiet_Teilobjet_KB1_ 1:n:
+
+.Eine Assoziation im ili File
+image::7_ili2fgdb-9cbb5.png[]
+
+
+Es ist interessant zu sehen, wie es in der gpkg mit einem Fremdschlüssel _Auengebiet_ modelliert wird:
+
+.Fremdschlüssel für Auengebiet in der Tabelle _auengebiet_teilobjekt_kb1_
+image::Image-191021-104733.763.png[]
+
+
+Wenn die Kardinalität vom Typus n:m wäre, erstellt das Tool _ili2gpkg_ automatisch eine Zwischentabelle.
+
+Die vollständige Dokumentation zum Thema Association finden unter folgendem Link: https://github.com/claeis/ili2db/blob/master/docs/ili2db.rst#beziehungen
+
+=== Extends
+
+Da in INTERLIS die Vererbung zwischen Klassen von unterschiedlichem Typ möglich ist, können die _ili2db_-Tools die Klassen auf unterschiedliche Arten importieren.
+
+Die vollständige Dokumentation ist hier verfügbar: https://github.com/claeis/ili2db/blob/master/docs/ili2db.rst#vererbung
+
+==== Extends: noSmartMapping
+
+Wenn eine Klasse von einer anderen Klasse erben soll, kann mit dem Option “noSmartMapping” definiert werden, ob sowohl von der erbende als auch von der vererbenden Klasse eine Tabelle erstellt werden soll.
+
+Erweitert beispielsweise die Klasse B die Klasse A, so bewirkt das Setzen des Parameters “noSmartMapping”, dass für jede Klasse eine Tabelle erstellt wird, also eine Tabelle A und eine Tabelle B. Entfällt hingegen dieser Parameter, so wird nur die Tabelle B erstellt.  
+
+Alle strukturellen Abbildungsoptimierungen werden ausgeschaltet. Deswegen werden alle Strukturen erstellt.
+
+Zum Beispiel:
+
+----
+java -jar ili2gpkg.jar --schemaimport --noSmartMapping --dbfile Level2_noSmartM.gpkg Auengebiete_KB2.ili
+----
+
+[width="95%",cols="a,a",options="header"]
+|=========================================================
+|Quelle |Resultat
+
+|
+Die Klasse BasisObjekt ist in der ili-Datei vorhanden und wird durch die Klasse Auengebiet_KB2 erweitert.
+
+image::Image-271021-034922.435.png[]|
+
+
+Der links genannte Aufruf erstellt das Schema, ohne die "Extends" zu berücksichtigen. Die Tabelle _BasisObjekt_ wird erstellt.
+
+image::Image-191021-092528.999.png[]
+
+Attribute von Tabelle _BasisObjekt_:
+
+image::Image-191021-095048.987.png[]
+
+|=========================================================
+
+
+==== Extends: smart1Inheritance und smart2Inheritance
+
+Wenn eine Klasse von einer anderen Klasse erben soll, kann mit den Optionen _smart1Inheritance_ und _smart2Inheritance_ präzisiert werden, wie die Klassen importiert werden sollen.
+
+Die Regeln sind wie folgt:
+
+ * _smart1Inheritance_: vereinfacht erklärt wird eine Klasse von jeder Elternklasse erstellt, ausser wenn es sich um eine abstrakte Klasse handelt. In diesem Fall wird/werden die Kindklasse(n) erstellt.
+ * _smart2Inheritance_: vereinfacht erklärt werden nur Kindklassen erstellt, ausser wenn die Elternklasse nicht abstrakt sind.
+
+Die Art und Weise, wie Klassenvererbungen modelliert werden, entscheidet darüber, welche Option gewählt wird.
+Die vollständige Dokumentation diesbezüglich ist hier verfügbar: https://github.com/claeis/ili2db/blob/master/docs/ili2db.rst#vererbung
+
+In unserem Beispiel, kann _smart1Inheritance_ verwendet werden:
+
+----
+java -jar ili2gpkg.jar --schemaimport --smart1Inheritance --dbfile Level2_smart1I.gpkg Auengebiete_KB2.ili
+----
+
+[width="95%",cols="1a,1a",options="header"]
+|=========================================================
+|Quelle|Resultat
+
+|
+Die Klasse _BasisObjekt_ ist abstrakt. _Auengebiet_KB2_ erbt von der Klasse _BasisObjekt_ (mittels EXTENDS).
+
+image::Image-271021-034922.435.png[]|
+
+
+Das Tool erstellt keine eigenständige Tabelle der Klasse _BasisObjekt_, weil diese abstract ist. Hingegen werden die Attribute von _BasisObjekt_ von der Klasse _Auengebiet_KB2_ übernommen. 
+Eine Tabelle der übergeordneten Klasse wird somit nur angelegt, wenn diese nicht abstrakt ist.
+
+image::schema_extend_1.PNG[]
+
+Attribute von _auengebiet_kb2_:
+
+image::Image-191021-095342.852.png[]
+
+|=========================================================
+
+
+== Multilingual
+
+Die CHBase-Modellierungsbausteine ermöglichen es, Attribute als _multilingual_, also in mehreren Sprachen zu definieren.
+
+Im folgenden Beispiel wird das Werkzeug _ili2gpkg_ standardmässig (ohne besondere Einstellungen) auf dem INTERLIS Level 2 Modell (siehe https://github.com/geostandards-ch/ili2db_ilivalidator_de/wiki/4-Testdatens%C3%A4tze[Kapitel 4]) verwendet, das ein Attribut _multilingual_ enthält.
+
+Das INTERLIS-Glossar kann hilfreich sein, um bestimmte Begriffe zu erklären.:
+
+https://www.interlis.ch/download/interlis2/ili23_glossar_d.pdf[Link - INTERLIS Glossar]
+
+----
+java -jar ili2gpkg.jar --schemaimport --dbfile Level2_auengebiete_multilingual.gpkg Auengebiete_KB2.ili
+----
+
+[width="95%",cols="a,a",options="header"]
+|=========================================================
+|Quelle |Resultat
+
+|
+Das Modell _LokalisierungCH_V1_ enthält unter anderem die INTERLIS-Struktur _MultilingualText_:
+
+image::schema_multilingual_1.PNG[]
+
+Diese Struktur besteht aus einem BAG OF der INTERLIS-Struktur _LocalisedText_:
+
+image::schema_multilingual_2.PNG[]|
+
+Resultat im GPKG für das Attribut _Mutationsgrund_:
+
+Standardmässig generieren das Tool _ili2db_ zwei zusätzliche Tabellen _multilingualtext_ und _localisedtext_.
+
+image::schema_multilingual_3.PNG[]
+
+Die Tabelle _localisedtext_ enthält die Werte (Attribut _atext_) in den verschiedenen Sprachen (Attribut _alanguage_):
+
+image::schema_multilingual_4.PNG[]
+
+|=========================================================
+
+Darüber hinaus wird die Verwendung des Tools mit Standardeinstellungen (siehe oben) auch eine Vereinfachung dieser komplexen Modellierung generieren. Die Klasse _Auengebiet_KB2_ enthält ausserdem zusätzliche Spalten für die verschiedenen Sprachen des Attributs  _Mutationsgrund_:
+
+image::schema_multilingual_5.PNG[]
+
+Es gibt zwei Möglichkeiten, diese Vereinfachung zu aktivieren: standardmässig wird _smart1inheritance_ angewendet oder mithilfe des folgenden Parameters:
+
+----
+--expandMultilingual
+----
+
+Zum Beispiel mit dem folgenden Kommando:
+
+----
+java -jar ili2gpkg.jar --schemaimport --expandMultilingual --dbfile Level2_auengebiete_expM.gpkg Auengebiete_KB2.ili
+----
+
+
+== MultiLine / MultiSurface
+
+Wenn die Geometrie als _MultiLine_ oder _MultiSurface_ definiert ist, wird eine Multipart-Klasse in der Datenbank erstellt.
+
+Im folgenden Beispiel wird das Tool _ili2gpkg_ standardmässig (ohne besondere Einstellungen) auf dem INTERLIS Level 2 Modell verwendet, welches ein Attribut _MultiSurface_ names _Geo_Obj_ enthält.
+
+----
+java -jar ili2gpkg.jar --schemaimport --dbfile Level2_auengebiete_MultiSurf.gpkg Auengebiete_KB2.ili
+----
+
+[width="95%",cols="a,a",options="header"]
+|=========================================================
+|Quelle |Resultat
+
+|Wir sehen hier, dass die Klasse _Auengebiet_Teilobjekt_KB2_ als Multipart definiert ist:
+
+image::schema_multipart_1.PNG[]
+
+Im CH-Base Modell _GeometryCHLV95_V1_ sehen wir, dass die Struktur besteht aus einem BAG OF der INTERLIS-Struktur _SurfaceStructure_ besteht:
+
+image::schema_multipart_2.PNG[]
+|
+
+Standardmässig erstellt das ili2gpkg-Tool diese Elemente separat: die Tabelle _multisurface_ und die Polygonklasse _surfacestructure_, die die single part-Geometrien enthalten wird.
+
+image::schema_multipart_3.PNG[]
+
+Attribute von _multisurface_:
+
+image::schema_multipart_4.PNG[]
+
+Attribute von _surfacestructure_:
+
+image::schema_multipart_5.PNG[]
+
+Mithilfe von Primär- und Fremdschlüsseln stellt das Tool Beziehungen zwischen Objekten.
+|=========================================================
+
+Es ist jedoch wichtig zu erwähnen, dass während des Schema Importes auch wieder eine Vereinfachung stattgefunden hat: die Klasse _Auengebiet_Teilobjekt_KB2_ ist selbst eine Polygonklasse. Dies ermöglicht es, Multipart-Objekte direkt hier zu speichern, ohne die Klassen _multisurface_ und _surfacestructure_ zu verwenden:
+
+image::schema_multipart_6.PNG[]
+
+Es gibt zwei Möglichkeiten, diese Vereinfachung zu aktivieren: standardmässig wird _smart1inheritance_ angewendet oder mithilfe des folgenden Parameters:
+
+----
+--coalesceMultiSurface
+----
+
+Zum Beispiel mit dem folgenden Kommando:
+
+----
+java -jar ili2gpkg.jar --schemaimport --coalesceMultiSurface --dbfile Level2_auengebiete_coalMultiSrf.gpkg Auengebiete_KB2.ili
+----
+
+== CatalogueReference / MandatoryCatalogueReference
+
+Wenn der Wert eines Attributs auf eine Liste von Codes beschränkt ist, wird häufig ein Katalog verwendet. Kataloge ermöglichen, die zu verwendenden Codes sowie ihre Bedeutungen in mehreren Sprachen zu definieren. Kataloge werden meistens in einer XML-Datei geliefert, die an das INTERLIS-Modell angehängt ist.
+
+Im folgenden Beispiel wird das Werkzeug ili2gpkg standardmässig (ohne besondere Einstellungen) auf dem INTERLIS Level 2 Modell verwendet, bei welchem das Attribut _Typ_ eine _CatalogueReference_ enthält.
+
+----
+java -jar ili2gpkg.jar --schemaimport --dbfile Level2_auengebiete_CatRef.gpkg Auengebiete_KB2.ili
+----
+
+[width="95%",cols="a,a",options="header"]
+|=========================================================
+|Quelle |Resultat
+
+|Wir sehen hier, dass das Attribut _Typ_ der Klasse _Auengebiet_Teilobjekt_KB2_ als Catalogue (_TYP_CatRef_) definiert ist:
+
+image::schema_catalogue_1.PNG[]
+
+Der Katalog _TYP_CatRef_ wird im Modell CatalogueObjects_V1 definiert. Der Katalog verweist auf die Klasse _TYP_Catalogue_, die die beiden Attribute _Code_ und _Description_ enthält:
+
+image::schema_catalogue_2.PNG[]
+
+Die Klasse _TYP_Catalogue_ ist eine Erweiterung der Klasse _Item_, die aus dem Modell CH Basis _CatalogueObjects_V1_ stammt.
+
+Ausserdem fällt auf, dass das Attribut _Description_ vom Typ _multilingual_ ist (siehe Kapitel https://github.com/geostandards-ch/ili2db_ilivalidator_de/wiki/6-ili2db-Schema-Import#multilingual[_Multilingual_]).
+|
+
+Standardmässig erstellt das ili2gpkg-Tool diese Elemente separat: zwei Tabellen _typ_catalogue_ und _typ_catref_ werden erstellt, um der INTERLIS-Modellierung zu entsprechen.
+
+image::schema_catalogue_3.PNG[]
+
+Attribute von _typ_catref_:
+
+image::schema_catalogue_4.PNG[]
+
+Attribute von _typ_catalog_:
+
+image::schema_catalogue_5.PNG[]
+
+Mithilfe von Primär- (_T_Id_) und Fremdschlüsseln (_areference_) können Beziehungen zwischen Objekten hergestellt werden.
+|=========================================================
+
+Die Standardverwendung (ohne besondere Einstellung), bei der die Strategie _smart1Inheritance_ angewendet wird, sowie das folgende Parameter...
+----
+--coalesceCatalogueRef
+----
+...ermöglicht eine Vereinfachung der Modellierung. Es wird nur die zusätzliche Tabelle _typ_catalogue_ verwendet. Sie ist direkt mit dem entsprechenden Attribut _typ_ in der Klasse _Auengebiet_KB2_ verknüpft.
