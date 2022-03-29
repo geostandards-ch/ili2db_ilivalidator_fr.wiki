@@ -9,7 +9,7 @@ Die Benutzeroberfläche des _ilivalidator_ ist anwenderfreundlich und gegenüber
 == ilivalidator-GUI
 Um das INTERLIS Validator-GUI zu starten, doppelklicken Sie einfach auf die heruntergeladene .jar-Datei. Zum Beispiel "ilivalidator-1.11.12.jar".
 
-Um die GUI auf Deutsch zu haben, müssen Sie den folgenden Kommando verwenden:
+Um das GUI auf Deutsch anzuzeigen, müssen Sie den folgenden Befehl verwenden:
 
 ----
 java -Duser.language=de -jar ilivalidator-1.11.12.jar
@@ -109,25 +109,25 @@ image::ilivalidator_3_de.PNG[]
 
 Die Logdateien sind nach Abschluss der Validierung im angegebenen Ordner verfügbar:
 
-image::ilivalidator_4_de.PNG[]
+image::Image-221121-045223.727.png[]
 
 == Datenumfang vollständig
 
 Wenn das Feld _Datenumfang vollständig_ aktiviert ist, werden externe Referenzen berücksichtigt, die beispielsweise in einer xml-Datei gespeichert sind. Diese Datei muss vorhanden sein, sonst kann das Tool die Daten nicht validieren und es folgt eine entsprechende Fehlermeldung.
 
-image::ilivalidator_5_de.PNG[]
+image::ilivalidator_4_de.PNG[]
 
 == Optionen
 Mit dem Tool können wir über die Menüleiste auf die folgenden Optionen zugreifen:
 
-image::Image-221121-050604.652.png[]
+image::ilivalidator_5_de.PNG[]
 
 Optionen, die "(ITF)" enthalten, beziehen sich nur auf INTERLIS 1.
 
 Es gibt drei Optionen, die eine weniger intensive Prüfung ermöglichen:
 
-* Die aktivierte Option _Multiplizität nicht prüfen_ ermöglicht es, Fehler bezüglich der Eindeutigkeit von IDs zu ignorieren.
-* Die aktivierte Option _CONSTRAINTs nicht prüfen_ bewirkt, dass die INTERLIS-Constraints des Modells nicht geprüft werden. Beispiel: der Wert von Attribut A muss im Bereich X liegen wenn Attribut B den Wert Y hat? 
+* Die aktivierte Option _Multiplizität nicht prüfen_ ermöglicht es, Fehler bezüglich der Eindeutigkeit von IDs zu ignorieren. Ausserdem wird dadurch auch bewirkt, dass MANDATORY-Attribute nicht als Fehler gemeldet werden, wenn der Wert leer ist.  Dies betrifft auch die Kardinalität von Beziehungen, die nicht als Fehler gemeldet wird, wenn sie nicht erfüllt ist. 
+* Die aktivierte Option _CONSTRAINTs nicht prüfen_ bewirkt, dass die INTERLIS-Constraints des Modells nicht geprüft werden. Beispiel: der Wert von Attribut A muss im Bereich X liegen, wenn Attribut B den Wert Y hat? 
 * Die aktivierte Option _AREA-Topologie nicht prüfen_ verhindert die Überprüfung der Topologie von AREA-Geometrien.
 
 
