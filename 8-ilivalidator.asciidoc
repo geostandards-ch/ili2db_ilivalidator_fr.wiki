@@ -2,22 +2,16 @@ ifdef::env-github[]
 :imagesdir: https://github.com/geostandards-ch/ili2db_ilivalidator_de/wiki/images
 endif::[]
 
-_ilivalidator_ ist ein Programm, das die Übereinstimmung von Daten im INTERLIS-Format (.itf oder .xtf) mit einem INTERLIS-Modell (.ili) validieren kann. Es wurde wie _ili2db_ von der Firma Eisenhut Informatik AG entwickelt.
+_ilivalidator_ est un programme qui permet de valider qu'un fichier de données INTERLIS (.itf ou .xtf) est conforme avec le modèle INTERLIS (.ili) correspondant.
 
-Die Benutzeroberfläche des _ilivalidator_ ist anwenderfreundlich und gegenüber der Befehlszeilen-Schnittstelle vorzuziehen. Aus diesem Grund stützen wir unsere Dokumentation ausschliesslich auf das ilivalidator-GUI.
+L'interface utilisateur de l'outil _ilivalidator_ est conviviale et son utilisation est préférable à l'interface en ligne de commande. C'est pourquoi nous basons notre documentation exclusivement sur le GUI de l'_ilivalidator_.
 
 == ilivalidator-GUI
-Um das INTERLIS Validator-GUI zu starten, doppelklicken Sie einfach auf die heruntergeladene .jar-Datei. Zum Beispiel "ilivalidator-1.11.12.jar".
-
-Um das GUI auf Deutsch anzuzeigen, müssen Sie den folgenden Befehl verwenden:
-
-----
-java -Duser.language=de -jar ilivalidator-1.11.12.jar
-----
+Pour démarrer le GUI de l'INTERLIS Validator, double-cliquez simplement sur le fichier .jar, préalablement téléchargé. Par exemple "ilivalidator-1.11.12.jar".
 
 Folgendes Fenster erscheint:
 
-image::ilivalidator_1_de.PNG[]
+image::Image-221121-033143.598.png[]
 
 Auf der Benutzeroberfläche finden wir die folgenden Felder:
 
@@ -39,7 +33,7 @@ Auf der Benutzeroberfläche finden wir die folgenden Felder:
 
 Im folgenden Beispiel möchten wir überprüfen, ob die Transfer-Datei _Auengebiete_KB1.xtf_ mit dem Modell _Auengebiete_KB1.ili_ übereinstimmt. Wir konfigurieren die Benutzeroberfläche wie folgt:
 
-image::ilivalidator_2_de.PNG[]
+image::Image-221121-041327.638.png[]
 
 Beachten Sie, dass das Feld _Modellnamen_ leer gelassen wird, da unser Modell in der .xtf-Datei referenziert wird:
 
@@ -105,22 +99,22 @@ Wenn Fehler festgestellt werden, gibt das Log einige Details über ihre Gründe 
 
 Um eine Logdatei zu erzeugen, muss mindestens eines der Felder _Log-Datei_ oder _Xtflog-Datei_ ausgefüllt werden.
 
-image::ilivalidator_3_de.PNG[]
+image::Image-221121-045110.552.png[]
 
 Die Logdateien sind nach Abschluss der Validierung im angegebenen Ordner verfügbar:
 
 image::Image-221121-045223.727.png[]
 
-== Datenumfang vollständig
+== Scope of data
 
 Wenn das Feld _Datenumfang vollständig_ aktiviert ist, werden externe Referenzen berücksichtigt, die beispielsweise in einer xml-Datei gespeichert sind. Diese Datei muss vorhanden sein, sonst kann das Tool die Daten nicht validieren und es folgt eine entsprechende Fehlermeldung.
 
-image::ilivalidator_4_de.PNG[]
+image::Image-221121-053920.695.png[]
 
 == Optionen
 Mit dem Tool können wir über die Menüleiste auf die folgenden Optionen zugreifen:
 
-image::ilivalidator_5_de.PNG[]
+image::Image-221121-050604.652.png[]
 
 Optionen, die "(ITF)" enthalten, beziehen sich nur auf INTERLIS 1.
 
