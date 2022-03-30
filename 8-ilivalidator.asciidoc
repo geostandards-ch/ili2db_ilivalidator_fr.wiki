@@ -33,9 +33,11 @@ Dans l'interface utilisateur, nous trouvons les champs suivants:
 
 Im folgenden Beispiel möchten wir überprüfen, ob die Transfer-Datei _Auengebiete_KB1.xtf_ mit dem Modell _Auengebiete_KB1.ili_ übereinstimmt. Wir konfigurieren die Benutzeroberfläche wie folgt:
 
+Dans l'exemple suivant, nous souhaitons vérifier que le fichier de transfert _Auengebiete_KB1.xtf_ est conforme avec le modèle _Auengebiete_KB1.ili_. Nous configurons l'outil de la manière suivante:
+
 image::Image-221121-041327.638.png[]
 
-Beachten Sie, dass das Feld _Modellnamen_ leer gelassen wird, da unser Modell in der .xtf-Datei referenziert wird:
+Notez que le champ _nom du modèle_ est laissé vide, car notre modèle est référencé dans le fichier .xtf :
 
 image::Image-221121-041514.921.png[]
 
@@ -43,50 +45,49 @@ Bitte beachten Sie auch, dass sich dieses Modell im selben Ordner wie unsere Tra
 
 image::Image-221121-041704.555.png[]
 
-Wir starten die Überprüfung mit einem Klick auf "validieren". Wir sehen, dass das Tool das Modell gefunden hat:
+Veuillez également noter que ce modèle se trouve dans le même dossier que notre fichier de transfert. Il s'agit d'une condition préalable :
 
 image::Image-221121-041616.739.png[]
 
-=== Transfer-Datei ohne Fehler
+=== Fichier de transfert sans erreur
 
-Die Schlusszeile “Info: ... validation done” weist darauf hin, dass der Validierungsprozess abgeschlossen ist und kein Fehler gefunden wurde:
+La ligne finale "Info : ... validation done" indique que le processus de validation est terminé et qu'aucune erreur n'a été trouvée :
 
 image::Image-221121-041858.658.png[]
 
-=== Transfer-Datei mit Fehlern
+=== Fichier de transfert avec erreurs
 
-Die Schlusszeile “Info: ... validation failed” weist darauf hin, dass der Validierungsprozess abgeschlossen ist und Fehler gefunden wurden:
+La ligne finale "Info : ... validation failed" indique que le processus de validation est terminé et que des erreurs ont été trouvées :
 
-Im Folgenden zeigen wir einige Logzeilen/Fehlermeldungen, die anzeigen, dass die Transfer-Datei nicht vollständig korrekt ist.
+Ci-dessous, nous montrons quelques lignes de log/messages d'erreur qui indiquent que le fichier de transfert n'est pas entièrement correct.
 
 [width="95%",cols="1a,2a",options="header"]
 |=========================================================
-|Datei |Resultat
+|Fichier |Résultat
 
 |image::Image-291121-051303.397.png[]
 |
 image::Image-291121-051044.839.png[]
 
-Das Objekt _RefObjBlattError_ existiert nicht im Modell weshalb der _ilivalidator_ ein Fehler ausgibt.
+L'objet _RefObjBlattError_ n'existe pas dans le modèle, c'est pourquoi l'_ilivalidator_ renvoie une erreur.
 |
 image::Image-291121-051603.009.png[]
 |
 image::Image-291121-051617.181.png[]
 
-Die eindeutige Kennung wird nicht eingehalten.
+L'identifiant unique n'est pas respecté.
 |
 image::Image-291121-052035.324.png[]
 |
 image::Image-291121-052045.850.png[]
 
-Der Wert des Attributs wird nicht erkannt. Ilivalidator weist ihn zurück.
+La valeur de l'attribut n'est pas reconnue. L'ilivalidator la rejette.
 |
 image::Image-291121-052337.140.png[]
 |
 image::Image-291121-052421.629.png[]
 
-Ein obligatorisches Attribut kann nicht leer gelassen werden.
-
+Un attribut obligatoire ne peut pas être vide.
 
 
 |=========================================================
