@@ -35,13 +35,16 @@ Dans l'exemple suivant, nous souhaitons vérifier que le fichier de transfert _A
 
 image::Image-221121-041327.638.png[]
 
+
 Notez que le champ _nom du modèle_ est laissé vide, car notre modèle est référencé dans le fichier .xtf :
 
 image::Image-221121-041514.921.png[]
 
+
 Veuillez également noter que ce modèle se trouve dans le même dossier que notre fichier de transfert. Il s'agit d'une condition préalable :
 
 image::Image-221121-041704.555.png[]
+
 
 Nous lançons la vérification en cliquant sur "valider". Nous constatons que l'outil a trouvé le modèle :
 
@@ -92,7 +95,7 @@ Un attribut obligatoire ne peut pas être vide.
 
 
 
-Wenn Fehler festgestellt werden, gibt das Log einige Details über ihre Gründe und ihren Standort an.
+Si des erreurs sont détectées, le journal donne quelques détails sur leurs causes et leur emplacement.
 
 == Log File
 
