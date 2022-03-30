@@ -19,8 +19,8 @@ Dans l'interface utilisateur, nous trouvons les champs suivants:
 |=========================================================
 |Champ |Explication
 
-|Daten file|Fichier .itf ou .xtf à valider.
-|Scope of data complete|Permet d'indiquer si l'outil doit vérifier l'existence des références externes.
+|Data file|Fichier .itf ou .xtf à valider.
+|Scope of data complete|Permet d'indiquer si l'outil doit vérifier l'existence des références externes. Par exemple est-ce qu'une valeur attributaire existe dans un catalogues XML. 
 |Model names|Le ou les modèles à utiliser pour valider les données. Si ce champ est laissé vide, l'outil recherche les modèles spécifiés dans le fichier de données (.xtf). Il recherche : dans le même dossier, dans le dossier racine de l'outil et dans les repository en ligne.
 |Log file|Si vous le souhaitez, vous pouvez indiquer un chemin pour créer un fichier log de la validation.
 |Xtflog file|Similaire à ce qui précède, mais le fichier journal est créé dans le format INTERLIS (.xtf). La structure de ce fichier INTERLIS est définie ici : https://github.com/claeis/ilivalidator/blob/master/docs/ilivalidator.rst#modell-iliverrors
