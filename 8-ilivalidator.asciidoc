@@ -9,27 +9,27 @@ L'interface utilisateur de l'outil _ilivalidator_ est conviviale et son utilisat
 == ilivalidator-GUI
 Pour démarrer le GUI de l'INTERLIS Validator, double-cliquez simplement sur le fichier .jar, préalablement téléchargé. Par exemple "ilivalidator-1.11.12.jar".
 
-Folgendes Fenster erscheint:
+La fenêtre suivante s'ouvre:
 
 image::Image-221121-033143.598.png[]
 
-Auf der Benutzeroberfläche finden wir die folgenden Felder:
+Dans l'interface utilisateur, nous trouvons les champs suivants:
 
 [width="95%",cols="1,2",options="header"]
 |=========================================================
-|Feld |Erklärung
+|Champ |Explication
 
-|Datendatei|Die zu validierende .itf- oder .xtf-Datei
-|Datenumfang vollständig|Hiermit wird angegeben, ob das Tool externe Referenzen finden soll.
-|Modellnamen|Das oder die Modelle, die zur Validierung der Daten verwendet werden sollen. Wenn dieses Feld leer gelassen wird, sucht das Tool nach den angegebenen Modellen in der Datendatei. Es sucht: im selben Ordner, im Stammordner des Tools und online.
-|Log-Datei|Falls gewünscht, kann ein Pfad angegeben werden, um eine Logdatei der Validierung zu erzeugen.
-|Xtflog-Datei|Ähnlich wie oben, aber die Logdatei wird im INTERLIS-Format (.xtf) erstellt. Die Struktur dieser INTERLIS-Datei wird hier festgelegt: https://github.com/claeis/ilivalidator/blob/master/docs/ilivalidator.rst#modell-iliverrors
-|Konfigurationsdatei|Es ist möglich, eine .ini-Konfigurationsdatei bereitzustellen, die angibt, welche Validierungen durchgeführt und welche ausgelassen werden sollen.
-|Grosses weisses Fenster unten|In diesem Fenster werden das Log und das Ergebnis der Validierung angezeigt.
+|Daten file|Fichier .itf ou .xtf à valider.
+|Scope of data complete|Permet d'indiquer si l'outil doit vérifier l'existence des références externes.
+|Model names|Le ou les modèles à utiliser pour valider les données. Si ce champ est laissé vide, l'outil recherche les modèles spécifiés dans le fichier de données (.xtf). Il recherche : dans le même dossier, dans le dossier racine de l'outil et dans les repository en ligne.
+|Log file|Si vous le souhaitez, vous pouvez indiquer un chemin pour créer un fichier log de la validation.
+|Xtflog file|Similaire à ce qui précède, mais le fichier journal est créé dans le format INTERLIS (.xtf). La structure de ce fichier INTERLIS est définie ici : https://github.com/claeis/ilivalidator/blob/master/docs/ilivalidator.rst#modell-iliverrors
+|Configuration file|Il est possible de fournir un fichier de configuration .ini qui indique quelles validations doivent être effectuées et lesquelles doivent être omises.
+|Grande fenêtre blanche en-dessous|Le log et le résultat de la validation sont affichés dans cette fenêtre.
 |=========================================================
 
 
-== Einfache Prüfung
+== Contrôle simple
 
 Im folgenden Beispiel möchten wir überprüfen, ob die Transfer-Datei _Auengebiete_KB1.xtf_ mit dem Modell _Auengebiete_KB1.ili_ übereinstimmt. Wir konfigurieren die Benutzeroberfläche wie folgt:
 
