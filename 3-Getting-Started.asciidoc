@@ -10,17 +10,18 @@ NOTE : Pour vérifier si Java est installé sur votre système, ouvrez une fenê
 `java -version`.
 
 
-Deux des trois outils _ili2db_ nécessitent un logiciel supplémentaire :
+Deux des trois outils _ili2db_ ont des dépendances supplémentaires :
 
- * L'outil _ili2fgdb_ nécessite les composants d'exécution Visual 2015 C++. Ceux-ci peuvent être téléchargés et installés à l'adresse suivante : https://www.microsoft.com/de-ch/download/details.aspx?id=48145 Lors de l'installation, veillez à utiliser la version binaire correspondant à votre système d'exploitation (32 ou 64 bits).
- * Beim _ili2_pg_ Tool muss mindestens PostreSQL 8.3 mit der PostGIS 1.5 Erweiterung vorhanden sein.
- * Das _ili2gpkg_ Tool braucht keine weiter Software.
+ * L'outil _ili2fgdb_ nécessite les composants d'exécution Visual 2015 C++. Ceux-ci peuvent être téléchargés à l'adresse suivante : https://www.microsoft.com/de-ch/download/details.aspx?id=48145 Lors de l'installation, veillez à utiliser la version binaire correspondant à votre système d'exploitation (32 ou 64 bits).
+ * Pour l'outil _ili2_pg_, il faut disposer au minimum de PostreSQL 8.3 avec l'extension PostGIS 1.5.
+ * L'outil _ili2gpkg_ ne nécessite aucun autre logiciel.
 
-NOTE: _ili2fgdb_ ist unter Linux/MacOS nicht lauffähig.
+NOTE: Les versions des dépendances peuvent varier en fonction de la version de l'outil ili2db utilisé.
+NOTE: _ili2fgdb_ ne fonctionne pas sous Linux ni MacOS.
 
 == Installation _ili2db_
 
-Das gewünschte Tool (_ili2pg_, _ili2fgdb_, oder _ili2gpkg_) kann von der folgenden INTERLIS Webpage heruntergeladen werden: https://www.interlis.ch/downloads/ili2db. Auf dieser Seite werden stets die neusten Versionen der Tools bereitgestellt.
+L'outil souhaité (_ili2pg_, _ili2fgdb_, ou _ili2gpkg_) peut être téléchargé à partir de la page web INTERLIS suivante : https://www.interlis.ch/downloads/ili2db. Les versions les plus récentes des outils sont toujours mises à disposition sur cette page.
 
 image::4_getting_started-ili2dbwebsite.png[]
 
