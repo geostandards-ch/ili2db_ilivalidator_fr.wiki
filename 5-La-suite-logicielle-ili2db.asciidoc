@@ -2,48 +2,48 @@ ifdef::env-github[]
 :imagesdir: https://github.com/geostandards-ch/ili2db_ilivalidator_de/wiki/images
 endif::[]
 
-Der Name _ili2db_ umfasst mehrere Tools, nämlich _ili2pg_, _ili2gpkg_ und _ili2fgdb_, die alle den Austausch zwischen dem INTERLIS-Format und verschiedenen bekannten Datenbanke ermöglichen. In diesem Kapitel werden gemeinsame Grundlagen für diese Werkzeuge _ili2pg_, _ili2gpkg_ und _ili2fgdb_ vorgestellt.
+Le nom _ili2db_ englobe plusieurs outils: _ili2pg_, _ili2gpkg_ et _ili2fgdb_. Ils permettent tous l'échange entre le format INTERLIS et différentes bases de données. Ce chapitre présente les bases communes à ces trois outils.
 
-== Grundsätzliches zum Aufruf der _ili2db_-Tools
+== Principes de base pour l'utilisation des outils _ili2db_.
 
-Im Prinzip werden alle Funktionalitäten via Kommandozeile ausgeführt. So wird in der Kommandozeile angegeben, welches Tool gebraucht wird, sowie die nötigen Parameter mitgeliefert. Die Kommandozeile beginnt mit zwei Konstanten/Anweisungen und dem eigentlichen Tool-Aufruf:
+En principe, toutes les fonctionnalités sont exécutées par ligne de commande. Ainsi, pour chaque commande, l'outil utilisé et les paramètres nécessaires sont précisés. La ligne de commande commence par deux constantes/instructions suivi des commandes propres à ili2db :
 ----
 java -jar <tool.jar>
 ----
-Für den Tool-Aufruf muss “tool.jar” ersetzt werden durch den Namen des Tools, im folgenden Besipiel für _ili2gpkg_:
+Pour l'appel de l'outil, "tool.jar" ci-dessus doit être remplacé par le nom de l'outil souhaité. Par exemple pour _ili2gpkg_ :
 ----
 java -jar ili2gpkg-4.6.0.jar
 ----
-Wenn die Kommandozeile nicht im selben Ordner wie das Tools (hier _ili2gpkg_) geöffnet ist, muss auch der Pfad zum Tool angegeben werden (hier zum Beispiel «C:\ilitools\»):
+Si la ligne de commande n'est pas ouverte dans le même dossier que l'outil (ici _ili2gpkg_), il faut également indiquer le chemin d'accès à l'outil (ici par exemple "C:\ilitools\") :
 ----
 java -jar C:\ilitools\ili2gpkg-4.6.0.jar
 ----
-NOTE: Im Verlauf des Handbuches wird in den Beispielen aus Platzgründen auf die ausführliche Pfadangabe verzichtet.
+NOTE: Tout au long du manuel, les exemples ne comportent pas de chemin d'accès détaillé pour des raisons de lisibilité.
 
-Anschliessend folgen die nötigen Parameter, die beim Tool-Aufruf mitgeliefert werden. Die Parameter haben den Präfix (--). Die Parameter werden mit jeweils einem Leerschlag voneinander getrennt, wobei die Reihenfolge der Parameter egal ist. Wenn der Parameter einen Wert benötig, wird dieser direkt hinter dem Parameter mit einem Leerschlag eingefügt, zum Beispiel:
+Suivent ensuite les paramètres nécessaires qui sont fournis lors de l'appel de l'outil. Les paramètres ont le préfixe (--). Les paramètres sont séparés les uns des autres par un espace. L'ordre des paramètres est indifférent. Si le paramètre a besoin d'une valeur, celle-ci est insérée directement après le paramètre avec un espace, par exemple :
 ----
 java -jar ili2gpkg-4.6.0 --schemaimport
 ----
-Am Schluss wird noch die zu lesende/schreibende Datei angegeben:
+A la fin, on indique encore le fichier à lire/écrire :
 ----
 java -jar ili2gpkg-4.6.0.jar --schemaimport <path/ilimodel.ili>
 java -jar ili2gpkg-4.6.0.jar --import <path/ilidata.xtf>
 ----
 
-Eine Liste aller Tool-Parameter kann durch den Parameter --help abgerufen werden:
+Une liste de tous les paramètres de l'outil peut être obtenue en utilisant le paramètre --help :
 ----
 java -jar ili2gpkg-4.6.0.jar --help
 ----
 
-Ferner befindet sich in der offiziellen Dokumentation eine Übersicht aller Tool-Parameter : https://github.com/claeis/ili2db/blob/master/docs/ili2db.rst#referenz
+Vous trouverez également dans la documentation officielle un aperçu de tous les paramètres de l'outil : https://github.com/claeis/ili2db/blob/master/docs/ili2db.rst#referenz
 
-== Grundfunktionalitäten der _ili2db_ Tools
+== Fonctionnalités de base des outils _ili2db_
 
-Die _ili2db_ Tools haben drei Hauptfunktionen:
+Les outils _ili2db_ ont trois fonctions principales :
 
- * die Erstellung eines Datenbankschemas (Schema_Import)
- * der Import in die Datenbank und
- * der Export aus der Datenbank.
+ * La création d'un schéma de base de données (Schema_Import)
+ * L'import dans une base de données
+ * L'export depuis une base de données
 
 === Schemaimport in die Datenbank
 
