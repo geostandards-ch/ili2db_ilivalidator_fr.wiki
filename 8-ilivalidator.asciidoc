@@ -31,8 +31,6 @@ Dans l'interface utilisateur, nous trouvons les champs suivants:
 
 == Contrôle simple
 
-Im folgenden Beispiel möchten wir überprüfen, ob die Transfer-Datei _Auengebiete_KB1.xtf_ mit dem Modell _Auengebiete_KB1.ili_ übereinstimmt. Wir konfigurieren die Benutzeroberfläche wie folgt:
-
 Dans l'exemple suivant, nous souhaitons vérifier que le fichier de transfert _Auengebiete_KB1.xtf_ est conforme avec le modèle _Auengebiete_KB1.ili_. Nous configurons l'outil de la manière suivante:
 
 image::Image-221121-041327.638.png[]
@@ -41,11 +39,11 @@ Notez que le champ _nom du modèle_ est laissé vide, car notre modèle est réf
 
 image::Image-221121-041514.921.png[]
 
-Bitte beachten Sie auch, dass sich dieses Modell im selben Ordner wie unsere Transfer-Datei befindet. Dies ist eine Voraussetzung:
+Veuillez également noter que ce modèle se trouve dans le même dossier que notre fichier de transfert. Il s'agit d'une condition préalable :
 
 image::Image-221121-041704.555.png[]
 
-Veuillez également noter que ce modèle se trouve dans le même dossier que notre fichier de transfert. Il s'agit d'une condition préalable :
+Nous lançons la vérification en cliquant sur "valider". Nous constatons que l'outil a trouvé le modèle :
 
 image::Image-221121-041616.739.png[]
 
