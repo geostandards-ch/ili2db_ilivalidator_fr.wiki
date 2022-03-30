@@ -17,6 +17,7 @@ Deux des trois outils _ili2db_ ont des dépendances supplémentaires :
  * L'outil _ili2gpkg_ ne nécessite aucun autre logiciel.
 
 NOTE: Les versions des dépendances peuvent varier en fonction de la version de l'outil ili2db utilisé.
+
 NOTE: _ili2fgdb_ ne fonctionne pas sous Linux ni MacOS.
 
 == Installation _ili2db_
@@ -25,13 +26,13 @@ L'outil souhaité (_ili2pg_, _ili2fgdb_, ou _ili2gpkg_) peut être téléchargé
 
 image::4_getting_started-ili2dbwebsite.png[]
 
-Nach dem Download muss das Tool in einen gewünschten Ordner entpackt werden. Danach ist das Tools bereits einsatzfähig.
+Après le téléchargement, l'outil doit être décompressé dans le dossier souhaité. L'outil est ensuite prêt à l'emploi.
 
 image::4_getting_started-extractili2db.png[]
 
 == Installation _ilivalidator_
 
-Das Tool ilivalidator kann von der folgenden INTERLIS Webpage heruntergeladen werden: https://www.interlis.ch/en/downloads/ilivalidator. Auf dieser Seite werden stets die neusten Versionen der Tools bereitgestellt. Nach dem Download und dem Entpacken des Tools ist der ilivalidator sofort einsatzbereit.
+L'outil ilivalidator peut être téléchargé à partir de la page web INTERLIS suivante : https://www.interlis.ch/en/downloads/ilivalidator. Les versions les plus récentes des outils sont toujours mises à disposition sur cette page. Après le téléchargement et la décompression de l'outil, ilivalidator est immédiatement prêt à l'emploi.
 
-Die offizielle Dokumentation liegt im GitHub des Entwicklers:
+La documentation officielle se trouve sur le GitHub du développeur :
 https://github.com/claeis/ilivalidator/blob/master/docs/ilivalidator.rst
