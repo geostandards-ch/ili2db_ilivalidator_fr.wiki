@@ -21,4 +21,4 @@ Le tableau suivant liste les principales particularités de ces modèles.
 
 |=========================================================
 
-Les données sont mises à disposition à cette adresse: https://github.com/geostandardsch/rezepte/
+Les données sont mises à disposition à cette adresse: https://github.com/geostandards-ch/ili2db_ilivalidator_fr/
