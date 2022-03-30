@@ -1,0 +1,24 @@
+ifdef::env-github[]
+:imagesdir: https://github.com/geostandards-ch/ili2db_ilivalidator_de/wiki/images
+endif::[]
+
+Deux jeux de données de test au format INTERLIS sont utilisés dans ce manuel. Les fichiers de modèle et les fichiers de transfert ont été mis à disposition avec l'aimable autorisation de l'Office fédéral de l'environnement OFEV. Le premier modèle est un modèle simple, appelé par la suite *Level 1*. Nous l'utilisons pour démontrer les fonctionnalités de base. Le deuxième modèle, appelé *Level 2*, est plus complexe. Nous l'utilisons pour approfondir certains sujets.
+
+Le tableau suivant liste les principales particularités de ces modèles.
+
+[width="45%",cols="6,^1,^1",options="header"]
+|=========================================================
+|Particularité|Level 1 |Level 2
+
+|Classes simples|X|X
+|Domaine (DOMAIN)|X|X
+|Association (ASSOCIATION)|X|X
+|Catalogue multilingue||X
+|Import depuis un catalogue||X
+|Extensions de classes (EXTENDS)||X
+|Structure (STRUCTURE)||X
+|Classes abstraites (ABSTRACT)||X
+
+|=========================================================
+
+Les données sont mises à disposition à cette adresse: https://github.com/geostandardsch/rezepte/
