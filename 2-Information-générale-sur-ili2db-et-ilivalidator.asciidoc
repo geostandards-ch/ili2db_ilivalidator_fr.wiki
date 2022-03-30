@@ -1,0 +1,33 @@
+ifdef::env-github[]
+:imagesdir: https://github.com/geostandards-ch/ili2db_ilivalidator_de/wiki/images
+endif::[]
+
+La famille d'outils INTERLIS _ili2db_ et l'outil _ilivalidator_ ont été développés par la société Eisenhut Informatik AG et mis à disposition comme outils Open Source.
+
+Les outils de cette famille permettent d'importer et exporter un fichier de transfert INTERLIS (itf ou xtf) vers ou depuis une base de données selon un modèle INTERLIS (ili).
+
+Dans ce manuel, des cas d'utilisation usuels sont décrits afin d'expliquer le fonctionnement de ces outils. Pour de plus amples informations, nous vous renvoyons à la documentation officielle :
+
+
+ * https://github.com/claeis/ili2db/blob/master/docs/ili2db.rst
+ * https://github.com/claeis/ilivalidator/blob/master/docs/ilivalidator.rst
+
+Les deux outils peuvent être appelés soit par ligne de commande, soit par une interface utilisateur simple (GUI). En revanche, la documentation de l'outil _ili2db_ n'est disponible que pour l'utilisation par ligne de commande, alors qu'ilivalidator dispose également d'une brève documentation sur l'interface graphique.
+
+== Versions
+
+Les versions 4.4.5 de _ili2db_ et 1.11.12 de _ilivalidator_ sont utilisées pour les exemples de cette documentation. Les deux versions ont été publiées le 28 décembre 2020.
+
+Les outils sont régulièrement mis à jour et les versions les plus récentes sont disponibles sur le site https://www.interlis.ch/en/downloads. Il est conseillé d'utiliser la dernière version.
+
+Si nécessaire, les anciennes versions sont téléchargeables ici : https://downloads.interlis.ch/ilivalidator/
+
+
+== Fichier modèle et fichier de transfert INTERLIS
+
+Les deux outils nécessitent un fichier modèle INTERLIS ainsi que, si des données doivent être importées, un fichier de transfert correspondant.
+
+_ili2db_ crée un schéma de base de données à partir du modèle. Ce schéma permet ensuite d'importer un fichier de transfert correspondant dans la base de données. Lors de l'exportation d'un fichier de transfert, le fichier modèle est également nécessaire.
+
+Pour _ilivalidator_, le modèle et le fichier de transfert sont nécessaires, car le fichier de transfert est validé sur la base du modèle.
+
