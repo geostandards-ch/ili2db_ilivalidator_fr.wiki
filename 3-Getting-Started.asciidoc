@@ -6,7 +6,7 @@ endif::[]
 
 _ili2db_ et _ilivalidator_ sont développés en Java, leur utilisation nécessite donc la présence d'un environnement Java (Java Runtime Environment) sur la machine. Sa version doit être 1.6 ou ultérieure. Le Java Runtime Environment peut être téléchargé gratuitement sur le site web de Java : http://www.java.com/
 
-NOTE : Pour vérifier si Java est installé sur votre système, ouvrez une fenêtre d'invite de commande (terminal) et saisissez la commande suivante :
+NOTE: Pour vérifier si Java est installé sur votre système, ouvrez une fenêtre d'invite de commande (terminal) et saisissez la commande suivante :
 `java -version`.
 
 
