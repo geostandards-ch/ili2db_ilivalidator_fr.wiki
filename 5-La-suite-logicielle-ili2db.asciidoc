@@ -45,42 +45,42 @@ Les outils _ili2db_ ont trois fonctions principales :
  * L'import dans une base de données
  * L'export en INTERLIS depuis une base de données
 
-=== Schemaimport in die Datenbank
+=== Import du schéma dans la base de données
 
-Beim Schema-Import wird anhand des INTERLIS Modells (aus der Modelldatei) in der Datenbank ein Schema erzeugt. Ferner werden beim Schema-Import auch alle Tabellen im Datenbank-Schema erzeugt.
+Lors de l'import d'un schéma, un schéma est créé dans la base de données à partir du fichier modèle INTERLIS. En outre, lors de l'import d'un schéma, toutes les tables sont également créées dans le schéma de la base de données.
 
-Im Folgenden ein einfaches Beispiel eines Tool-Aufrufes mit der Option -–schemaimport:
+Ci-dessous, un exemple simple de l'option --schemaimport :
 ----
 java -jar ili2gpkg-4.6.0.jar --schemaimport <path/ilimodel.ili>
 ----
-Innerhalb des Schema-Importes gibt es unterschiedliche Optionen, wie beispielsweise die Neuerzeugung eines Datenbankschemas, die Indexierung von Geometrien oder die Definition, wie die Vererbungen erfolgen soll (siehe https://github.com/geostandards-ch/ili2db_ilivalidator_de/wiki/6-ili2db-Schema-Import[Kapitel 6]).
+La fonction d'import de schémas possède plusieurs options, comme par exemple la recréation d'un schéma de base de données, l'indexation de géométries ou la définition de la manière dont les héritages doivent être traités (voir https://github.com/geostandards-ch/ili2db_ilivalidator_fr/wiki/6-ili2db-Import-du-schéma[chapitre 6]).
 
-=== Daten Import
+=== Import de données
 
-Beim Daten-Import werden alle Objekte aus der Transferdatei gelesen und in die Datenbank geschrieben. Auch hier gibt es wieder mehrere Optionen beispielsweise ob die bereits bestehenden Daten in der Datenbank überschrieben oder nur aktualisert werden sollen etc.. Der einfachste Import braucht nur die --import Option:
+Lors de l'import de données, tous les objets sont lus à partir du fichier de transfert et écrits dans la base de données. Ici aussi, il y a plusieurs options, par exemple si les données déjà existantes dans la base de données doivent être écrasées ou seulement actualisées, etc. L'import le plus simple ne nécessite que l'option --import :
 ----
 java -jar ili2gpkg-4.6.0.jar --import <path/ilidata.xtf>
 ----
-=== Daten Export
+=== Export de données
 
-Der Daten-Export (Option --export) erzeugt aus den Daten einer Datenbank eine INTERLIS Transferdatei:
+L'export de données (option --export) crée un fichier de transfert INTERLIS à partir des données d'une base de données :
 ----
 java -jar ili2gpkg-4.6.0.jar --export <path/iliexport.xtf>
 ----
 
-== _ili2db_-Benutzeroberfläche (GUI)
+== _ili2db_ Interface utilisateur (GUI)
 
-Das Programm _ili2db_ verfügt über eine grafische Benutzeroberfläche (GUI). Deren Funktionsumfang ist jedoch stark eingeschränkt, weshalb dessen Verwendung nicht empfohlen wird. 
-Das GUI lässt sich unter Windows auf zwei Weisen startem: einerseits mittels Doppelklicks auf die jar-Datei oder andereseits durch Aufruf der jar-Datei in der Kommandozeile, wenn keine Parameter angegeben werden.
+Le programme _ili2db_ dispose d'une interface utilisateur graphique (GUI). Ses fonctionnalités sont toutefois réduites, raison pour laquelle son utilisation est déconseillée.
+L'interface graphique peut être lancée de deux manières sous Windows : en double-cliquant sur le fichier *.jar ou en appelant le fichier *.jar dans la ligne de commande en ne spécifiant aucun paramètre.
 
 image::6_ili2db-52f83.png[]
 
-== Internet Benützung
+== Utilisation de l'Internet
 
-Sofern nicht alle Modelldateien auf dem lokalen System verfügbar sind, muss das Tool eine Verbindung zum Internet herstellen, um über die INTERLIS Model Repositories Modell-Informationen abzurufen. Dies ist beispielsweise beim Import des folgenden Modelles der Fall:
+Dans le cas où tous les fichiers de modèles ne seraient pas disponibles sur le système local, l'outil doit se connecter à Internet pour récupérer ces informations via les référentiels de modèles INTERLIS. C'est par exemple le cas lors de l'import du modèle suivant :
 
 image::6_ili2db-ca698.png[]
 
-Wenn _GeometryCHLV95_V1_ lokal nicht verfügbar ist, wird das Tool die nötigen Informationen per se von http://models.interlis.ch oder http://models.geo.admin.ch beziehen.
+Si _GeometryCHLV95_V1_ n'est pas disponible localement, l'outil obtiendra les informations nécessaires depuis http://models.interlis.ch ou http://models.geo.admin.ch.
 
-NOTE: In der öffentlichen Verwaltung werden häufig Proxy-Server eingesetzt, um die Netzinfrastruktur vor Angriffen zu schützen. Falls Fehlermeldungen in der Art <model not found> erscheinen, könnte es daran liegen, dass die INTERLIS Model Repositories vom Arbeitsplatz-Rechner aus nicht zugänglich sind. Für eine manuelle Konfiguration des Proxy-Servers stehen die Parameter _--proxy_ und _--proxyPort_ zur Verfügung. Erkundigen Sie sich bei Ihrer IT-Administration bezüglich der hier zu verwendenden Werte (URL oder IP-Adresse eines Servers sowie eine Port-Nummer).
+NOTE: Dans l'administration publique, des serveurs proxy sont souvent utilisés pour protéger l'infrastructure du réseau contre les attaques. Si des messages d'erreur du type <model not found> apparaissent, cela pourrait être dû au fait que les Model Repositories d'INTERLIS ne sont pas accessibles depuis l'ordinateur utilisé. Pour une configuration manuelle du serveur proxy, les paramètres _--proxy_ et _--proxyPort_ sont disponibles. Renseignez-vous auprès de votre administration informatique sur les valeurs à utiliser (URL ou adresse IP d'un serveur ainsi qu'un numéro de port).
