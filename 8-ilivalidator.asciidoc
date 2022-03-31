@@ -127,6 +127,6 @@ Il existe trois options qui permettent de restreindre les vérifications effectu
 * L'option _No AREA topology checking_ activée a pour effet de ne pas vérifier la topologie des géométries AREA.
 
 
-Les autres paramètres disponibles dans l'outil sont plus avancés et dépasseraient le cadre de cette documentation. Pour plus d'informations, il convient de s'adresser au fabricant de l'outil :
+Les autres paramètres disponibles dans l'outil sont plus avancés et dépasseraient le cadre de cette documentation. Pour plus d'informations, il convient de consulter la documentation officielle :
 
 https://github.com/claeis/ilivalidator/blob/master/docs/ilivalidator.rst[ilivalidator-Dokumentation]
