@@ -1,6 +1,6 @@
-Dieses Handbuch dient der Erklärung und Illustration der INTERLIS Tools-Familie _ili2db_ und dem INTERLIS Tool _ilivalidator_.
+Ce manuel vise à expliquer et à illustrer la famille d'outils INTERLIS _ili2db_ et l'outil INTERLIS _ilivalidator_.
 
-*WICHTIG*: Als hilfreicher Einstiegspunkt in dieses Handbuch dient ein Entscheidungsbaum, mit dem der Nutzer einfach feststellen kann, wo er in seinem Arbeitsprozess steht und in welchem Kapitel er weiterführende Information zu den noch anstehenden Prozessschritten bekommt:
+*IMPORTANT* : Un arbre de décision sert de point d'entrée utile dans ce manuel. Il permet à l'utilisateur de déterminer facilement où il en est dans son processus de travail et dans quel chapitre de quel documentation il peut obtenir des informations complémentaires pour l'aider dans son travail :
 
 https://app.diagrams.net/?lightbox=1&edit=_blank#Uhttps%3A%2F%2Fgithub.com%2Fgeostandards-ch%2Fili2db_ilivalidator_de%2Fwiki%2FdecisionTree.drawio[*START HERE* - Entscheidungsbaum]
 
