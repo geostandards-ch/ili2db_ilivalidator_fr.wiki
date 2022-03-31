@@ -2,22 +2,22 @@ ifdef::env-github[]
 :imagesdir: https://github.com/geostandardsch/rezepte/wiki/images
 endif::[]
 
-In diesem Kapitel werden die Bausteine eines INTERLIS Modelles beschrieben, die notwendig sind für den Gebrauch der INTERLIS Tools.
+Ce chapitre décrit les éléments constitutifs d'un modèle INTERLIS qui sont nécessaires à l'utilisation des outils INTERLIS.
 
-== Allgemeines
+== Généralités
 
-INTERLIS ist eine Datenbeschreibungssprache und ein Transferformat, welches in der Schweiz für den Austausch von Geodaten genutzt wird. Es wurde definiert, um den Datenaustausch zwischen mehreren GIS-Nutzern nach einem vorgegebenen Datenmodell zu regeln. Es handelt sich um einen offenen Standard, der auf dem XML-Format basiert.
+INTERLIS est un langage de description des données et un format de transfert utilisé en Suisse pour l'échange de géodonnées. Il a été défini pour régler l'échange de données entre plusieurs utilisateurs SIG selon un modèle de données prédéfini. Il s'agit d'un standard ouvert basé sur le format XML.
 
-INTERLIS gibt es in zwei Hauptversionen, nämlich INTERLIS 1 und INTERLIS 2, wobei Letztere die aktuelle Version ist. Die im Folgenden beschriebenen INTERLIS Tools unterstützen sowohl INTERLIS 1 als auch INTERLIS 2 (auf INTERLIS 1 wird in dieser Dokumentation nicht weiter eingegangen).
+INTERLIS existe en deux versions principales, à savoir INTERLIS 1 et INTERLIS 2, cette dernière étant la version actuelle. Les outils INTERLIS décrits ci-après supportent aussi bien INTERLIS 1 qu'INTERLIS 2 (INTERLIS 1 ne sera pas abordé plus en détail dans cette documentation).
 
-Für den Datentransfer besteht INTERLIS aus zwei Dateien:
+Pour le transfert de données, INTERLIS se compose de deux fichiers :
 
- * eine *Modelldatei* (*.ILI), die das Datenmodell für die Beschreibung des Datenschemas enthält,
- * eine *Transferdatei* (*.XTF) mit den eigentlichen Daten, die wiederum nach dem entsprechenden Modell strukturiert sein müssen.
+ * un *fichier modèle* (*.ILI), qui contient le modèle de données pour la description du schéma de données,
+ * un *fichier de transfert* (*.XTF) contenant les données proprement dites, qui doivent à leur tour être structurées selon le modèle correspondant.
 
-In gewissen Datensätzen gibt es auch noch eine oder mehrere Kataloge-Dateien (*.XML). Diese enthalten zum Beispiel Wertelisten sowie deren Beschreibung in verschiedenen Sprachen.
+Dans certains jeux de données, il existe également un ou plusieurs fichiers de catalogue (*.XML). Ceux-ci contiennent par exemple des listes de valeurs ainsi que leur description dans différentes langues.
 
-Für die Anwendung dieses Handbuches wird das grundlegende Verständnis von INTERLIS vorausgesetzt. Weitere Informationen finden sich auf der Website von INTERLIS im Bereich https://www.interlis.ch/dokumentation/interlis-2[Dokumentation].
+L'utilisation de ce manuel présuppose une compréhension de base d'INTERLIS. Des informations complémentaires sont disponibles sur la page web d'INTERLIS: https://www.interlis.ch/dokumentation/interlis-2[Dokumentation].
 
 == INTERLIS 2, eine objektorientierte Sprache
 Da INTERLIS 2 eine objektorientierte Sprache ist, können Objekte bzw. Modelle nicht nur importiert werden sondern durch Vererbung auch erweitert werden.
