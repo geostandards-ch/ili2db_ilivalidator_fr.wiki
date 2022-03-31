@@ -99,34 +99,34 @@ Si des erreurs sont détectées, le journal donne quelques détails sur leurs ca
 
 == Log File
 
-Um eine Logdatei zu erzeugen, muss mindestens eines der Felder _Log-Datei_ oder _Xtflog-Datei_ ausgefüllt werden.
+Pour créer un fichier de log, il faut remplir au moins un des deux champs _Fichier journal_ ou _Fichier Xtflog_.
 
 image::Image-221121-045110.552.png[]
 
-Die Logdateien sind nach Abschluss der Validierung im angegebenen Ordner verfügbar:
+Les fichiers de log sont disponibles dans le dossier indiqué une fois la validation terminée :
 
 image::Image-221121-045223.727.png[]
 
 == Scope of data
 
-Wenn das Feld _Datenumfang vollständig_ aktiviert ist, werden externe Referenzen berücksichtigt, die beispielsweise in einer xml-Datei gespeichert sind. Diese Datei muss vorhanden sein, sonst kann das Tool die Daten nicht validieren und es folgt eine entsprechende Fehlermeldung.
+Si le champ _Scope of data_ est activé, les références externes, qui sont par exemple enregistrées dans un fichier xml, sont prises en compte. Ce fichier doit être présent, sinon l'outil ne peut pas valider les données et un message d'erreur correspondant apparaît.
 
 image::Image-221121-053920.695.png[]
 
-== Optionen
-Mit dem Tool können wir über die Menüleiste auf die folgenden Optionen zugreifen:
+== Options
+L'outil nous permet d'accéder aux options suivantes via la barre de menus :
 
 image::Image-221121-050604.652.png[]
 
-Optionen, die "(ITF)" enthalten, beziehen sich nur auf INTERLIS 1.
+Les options contenant "(ITF)" dasn le nom se réfèrent uniquement à INTERLIS 1.
 
-Es gibt drei Optionen, die eine weniger intensive Prüfung ermöglichen:
+Il existe trois options qui permettent de restreindre les vérifications effectuées:
 
-* Die aktivierte Option _Multiplizität nicht prüfen_ ermöglicht es, Fehler bezüglich der Eindeutigkeit von IDs zu ignorieren. Ausserdem wird dadurch auch bewirkt, dass MANDATORY-Attribute nicht als Fehler gemeldet werden, wenn der Wert leer ist.  Dies betrifft auch die Kardinalität von Beziehungen, die nicht als Fehler gemeldet wird, wenn sie nicht erfüllt ist. 
-* Die aktivierte Option _CONSTRAINTs nicht prüfen_ bewirkt, dass die INTERLIS-Constraints des Modells nicht geprüft werden. Beispiel: der Wert von Attribut A muss im Bereich X liegen, wenn Attribut B den Wert Y hat? 
-* Die aktivierte Option _AREA-Topologie nicht prüfen_ verhindert die Überprüfung der Topologie von AREA-Geometrien.
+* L'option _No multiplicity checking_ activée permet d'ignorer les erreurs concernant l'unicité des IDs. De plus, cela signifie que les attributs MANDATORY ne sont pas signalés comme des erreurs si la valeur est vide.  Finalement cela concerne la cardinalité des relations, qui n'est pas signalée comme une erreur si elle n'est pas remplie. 
+* L'option _No CONSTRAINTs checking_ activée a pour effet que les contraintes INTERLIS du modèle ne sont pas vérifiées. Exemple : la valeur de l'attribut A doit être dans la plage X si l'attribut B a la valeur Y.
+* L'option _No AREA topology checking_ activée a pour effet de ne pas vérifier la topologie des géométries AREA.
 
 
-Die anderen sind komplex und würden den Rahmen dieser Dokumentation überschreiten. Für weitere Informationen sollte man sich an den Hersteller des Tools wenden:
+Les autres paramètres disponibles dans l'outil sont plus avancés et dépasseraient le cadre de cette documentation. Pour plus d'informations, il convient de s'adresser au fabricant de l'outil :
 
 https://github.com/claeis/ilivalidator/blob/master/docs/ilivalidator.rst[ilivalidator-Dokumentation]
