@@ -2,17 +2,17 @@ ifdef::env-github[]
 :imagesdir: https://github.com/geostandards-ch/ili2db_ilivalidator_de/wiki/images
 endif::[]
 
-Dieses Kapitel beschreibt das Schema-Import Tool von ili2db. Dieses Tool wird hauptsächlich verwendet, um ein INTERLIS Schema in eine Datenbank zu importieren.
+Ce chapitre décrit l'outil d'importation de schémas d'_ili2db_. Cet outil est utilisé pour importer un schéma INTERLIS dans une base de données.
 
-Die konkreten Beispiele werden mit dem Tool _ili2gpkg_ illustriert, d. h. bezüglich des Imports von Schema im Geopackage-Format. Eventuelle Besonderheiten der beiden anderen Werkzeuge (_ili2gdb, ili2pg_) werden in speziellen Hinweisen erläutert.
+Les exemples concrets sont illustrés avec l'outil _ili2gpkg_, c'est-à-dire concernant l'importation du schéma dans le format Geopackage. Les éventuelles particularités des deux autres outils (_ili2gdb, ili2pg_) sont expliquées dans des notes spécifiques.
 
-Der Inhalt und Komplexitätsgrad des Modelles entscheidet ob ein einfacher Import genügt oder ein komplexer Import nötig ist.
+Le contenu et le degré de complexité du modèle déterminent si une importation simple suffit ou si une importation complexe est nécessaire.
 
-== Einfacher Import
+== Import simple
 
-Unter einem “Einfachen Import” verstehen wir hier, dass das Schema-Import-Tool mit allen Standardeinstellungen verwendet wird.
+Par "import simple", nous entendons ici que l'outil d'importation de schémas est utilisé avec tous les paramètres par défaut.
 
-Der einfachste Schema-Import liest das INTERLIS Modell und erstellt auf dessen Grundlage die Tabellen in der (Geo-)Datenbank. Falls die Geodatabase noch nicht besteht, wird diese vorher erzeugt. Das Tool braucht neben dem INTERLIS Modell noch die zwei folgenden Parameter:
+L'import de schéma le plus simple lit le modèle INTERLIS et crée les tableaux dans la base de données à partir de celui-ci. Si la géodatabase n'existe pas encore, elle est préalablement créée. Outre le modèle INTERLIS, l'outil a encore besoin des deux paramètres suivants :
 
 ----
 --schemaimport: Dieser Parameter veranlasst, dass ein Schema in der Datenbank erstellt wird
