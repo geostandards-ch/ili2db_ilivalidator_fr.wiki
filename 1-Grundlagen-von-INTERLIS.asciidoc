@@ -19,10 +19,10 @@ Dans certains jeux de données, il existe également un ou plusieurs fichiers de
 
 L'utilisation de ce manuel présuppose une compréhension de base d'INTERLIS. Des informations complémentaires sont disponibles sur la page web d'INTERLIS: https://www.interlis.ch/dokumentation/interlis-2[Dokumentation].
 
-== INTERLIS 2, eine objektorientierte Sprache
-Da INTERLIS 2 eine objektorientierte Sprache ist, können Objekte bzw. Modelle nicht nur importiert werden sondern durch Vererbung auch erweitert werden.
+== INTERLIS 2, un langage orienté objet
+Comme INTERLIS 2 est un langage de description de données orienté objet ou un format de transfert orienté objet, il en résulte les aspects suivants qui méritent d'être soulignés :
 
- * Modelle können importiert werden («IMPORTS»). Mit diesem Import können Objekte, die in einem anderen Modell definiert sind, importiert und gebraucht werden.
- * Objekte können auch erweitert werden («EXTENDS»). Mit der Erweiterung eines Objektes ist es möglich Eigenschaften zu erben, die in einem anderen Objekt definiert wurden. So kann zum Beispiel eine Klasse Attribute erben, die in einer anderen Klasse definiert wurden.
+ * Importation de modèles ("IMPORTS") : l'importation de modèles permet d'importer et d'utiliser des objets définis dans un autre modèle.
+ * Extension d'objet ("EXTENDS") : L'extension d'objet permet d'hériter de propriétés définies pour un autre objet. Ainsi, une classe peut par exemple hériter d'attributs qui ont été définis dans une autre classe.
 
-Dies bedeutet, dass eine 1:1-Übersetzung zwischen einem INTERLIS-Modell und einem relationalen Schema nicht immer möglich ist.
+Un éventuel inconvénient de l'approche orientée objet d'INTERLIS est qu'une traduction 1:1 d'un schéma relationnel en un modèle INTERLIS (et vice-versa) n'est pas toujours possible.
