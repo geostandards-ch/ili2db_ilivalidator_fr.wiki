@@ -2,21 +2,21 @@ Ce manuel vise à expliquer et à illustrer la famille d'outils INTERLIS _ili2db
 
 *IMPORTANT* : Un arbre de décision sert de point d'entrée utile dans ce manuel. Il permet à l'utilisateur de déterminer facilement où il en est dans son processus de travail et dans quel chapitre de quel documentation il peut obtenir des informations complémentaires pour l'aider dans son travail :
 
-https://app.diagrams.net/?lightbox=1&edit=_blank#Uhttps%3A%2F%2Fgithub.com%2Fgeostandards-ch%2Fili2db_ilivalidator_de%2Fwiki%2FdecisionTree.drawio[*START HERE* - Entscheidungsbaum]
+https://app.diagrams.net/?lightbox=1&edit=_blank#Uhttps%3A%2F%2Fgithub.com%2Fgeostandards-ch%2Fili2db_ilivalidator_de%2Fwiki%2FdecisionTree.drawio[*COMMENCER ICI* - Arbre de décision]
 
-Im ersten Kapitel werden die notwendigen INTERLIS Grundlagen erklärt, so beispielsweise wie ein INTERLIS Modell aufgebaut ist und wie man dieses lesen kann. 
-Im zweiten und dritten Kapitel werden die wichtigsten Elemente vorgestellt, die den Einstieg in die Arbeit mit den ili2db-Tools ermöglichen. 
-In den darauffolgenden Kapiteln werden die wichtigsten Anwendungsfällen des Werkzeuges _ili2gpkg_ (eines der Tools aus der _ili2db_ Toolsfamilie) dokumentiert wie beispielsweise:
+Dans le premier chapitre, quelques éléments de base concernant INTERLIS sont expliqués. 
+Les deuxième et troisième chapitres présentent les éléments les plus importants qui doivent permettre une entrée en matière facilitée dans le travail avec les outils ili2db.
+Le chapitre 4 présente les données d'exemple qui sont mises à disposition et utilisées dans la documentation.
+Les chapitres cinq, six et sept décrivent, à l'aide de l'outil _ili2gpkg_, les principaux cas d'utilisation des outils de la famille _ili2db_, comme par exemple:
 
+ * créer un schéma de base de données à partir d'un modèle INTERLIS
+ * Importer des données d'un fichier de transfert (.xtf) dans une base de données existante
+ * Exporter des données d'une base de données vers un fichier de transfert (.xtf)
 
- *	Ein Datenbankschema aus einem INTERLIS Modell erstellen
- *	Daten aus einer Transferdatei  in eine bestehende Datenbank importieren
- *	Daten aus einer Datenbank in eine Transferdatei exportieren
+Le dernier chapitre décrit encore l'outil _ilivalidator_, qui permet à l'utilisateur de vérifier qu'un fichier de transfert INTERLIS est conforme au modèle INTERLIS correspondant.
 
-Das Tool _ilivalidator_ wird ebenfalls dokumentiert welches dem Benutzer erlaubt, eine INTERLIS Transferdatei gemäss einem INTERLIS Model zu überprüfen.
+Dans les sous-chapitres respectifs, les outils peuvent être testés à l'aide de différents exemples.
 
-Unter den jeweiligen Subkapitels können durch Beispiele die Tools anhand der Testbeispiele getestet werden.
-
-INTERLIS-Begriffe und Definitionen können im offiziellen Glossar nachgeschlagen werden:
+Les termes et définitions INTERLIS peuvent être consultés dans le glossaire officiel :
 
 https://www.interlis.ch/download/interlis2/ili23_glossar_d.pdf[Link - INTERLIS Glossar]
