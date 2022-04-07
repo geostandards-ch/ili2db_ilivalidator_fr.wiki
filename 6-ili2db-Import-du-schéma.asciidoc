@@ -65,56 +65,56 @@ Exemple:
 java -jar ili2pg.jar --schemaimport --dbdatabase <dbName> --dbusr <User> --dbpwd <Passwort> <path/ilimodel.ili>
 ----
 
-== Komplexer Import
+== Import plus complexe
 
-Unter einem komplexen Import verstehen wir hier, wenn nicht nur Tabellen importiert werden müssen, sondern auch weitere INTERLIS-Elemente wie Domainen, Strukturen, Beziehungen etc. Der Import erfolgt auf ähnliche Weise wie beim einfachen Beispiel (siehe oben). Dies ist immer noch der einfachste Weg, ein Schema zu importieren, aber das Schema ist komplexer.
+Par importation complexe, nous entendons ici qu'il ne faut pas seulement importer des tables, mais aussi d'autres éléments INTERLIS comme des domaines, des structures, des relations, etc. L'import se fait de manière similaire à l'exemple simple (voir ci-dessus). Premièrement, il s'agit toujours de la manière la plus simple d'importer un schéma (sans paramètre), mais le schéma est plus complexe.
 
-*Konkretes Beispiel: öffnen Sie wenn nötig die Kommandozeile und passen Sie die Pfade im folgenden Code an. In diesem Kapitel wird das Modell ili Level 2 verwendet:*
+*Exemple concret : ouvrez la ligne de commande si nécessaire et adaptez les chemins dans le code suivant. Dans ce chapitre, nous utilisons le modèle ili Level 2 :*
 ----
 java -jar ili2gpkg-4.6.0.jar --schemaimport --dbfile <path/geodatabase.gpkg> <path/ilimodel.ili>
 ----
 
-Das Import-Log sollte mit "...done" enden.
+Le log d'importation devrait se terminer par "...done".
 
 [width="95%",cols="a,a",options="header"]
 |=========================================================
-|Quelle |Resultat
+|Source |Résultat
 
 |image::image857.png[]
 |
 
-*Das Ergebnis wird in die geopackage importiert.*
+*Le résultat est importé dans le format geopackage.*
 
-Tabellen werden generiert im gpkg File für ili Level 2:
+Les tables sont générées dans le fichier gpkg pour ili Level 2 :
 
 image::Image-191021-094401.425.png[]
 
 |=========================================================
 
-Hinweis: Wenn die gpkg nicht vorhanden war, wird sie erstellt. Wenn sie existierte, wird sie ergänzt; in einer bereits bestehenden Datenbank werden somit keine Daten gelöscht.
+Remarque : si le gpkg n'existait pas, il est créé. Si il existait, il est complété ; aucune donnée n'est donc supprimée dans une base de données déjà existante.
 
-Wir sehen im Ergebnis, dass mehr Tabellen erstellt worden sind als im einfachen Beispiel weiter oben. Diese Tabellen stammen zum einen beispielsweise aus einem Modell, welches wegen seinen Wertelisten mitimportiert wurde. Im Beispiel weiter unten wird beispielsweise die Codeliste für Auengebiete importiert:
+Nous voyons dans le résultat que davantage de tables ont été créées que dans l'exemple simple ci-dessus. Ces tableaux proviennent par exemple d'un modèle qui a été importé pour ses listes de valeurs. Dans l'exemple ci-dessous, par exemple, la liste de codes pour les zones alluviales (Auengebiete) est importée :
 
 image::7_ili2fgdb-5db16.png[]
 
-Die Herkunft dieser neuen Tabellen wird hier erklärt:
+L'origine de ces différentes tables est expliquée ici :
 
 [width="75%",cols="a,a",options="header"]
 |=========================================================
-|Tabelle |Herkunft
+|Tables |Origine
 
-|multilingualtext| Model _LocalisationCH_V1_
-|localisedtext| Struktur Element in _LocalisationCH_V1_
-|typ_catalogue| Klasse definiert im Model _Auengebiete_Codelisten_V1_1_, erweitert  _CatalogueObjects_V1.Catalogues.Item_
-|typ_catref| Klasse definiert im Model _Auengebiete_Codelisten_V1_1_, referenziert  _typ_catalogue_
-|multilingualmtext|Benutzt im Objekt _BasisObjekt.Mutationsgrund_. Im _LocalisationCH_V1_ definiert.
-|localisedMText|Ist benutzt im _multilingualmtext_, wie im _LocalisationCH_V1_ definiert.
-|polygonstructure|Struktur ist definiert im Model _Auengebiete_KB2_, ist basiert auf polygon von Model _GeometryCHLV95_V1_
-|amultipolygon|Diese Tabelle repräsentiert ein Multipolygon. Sie ist ein Zwischending zwischen der Tabelle _polygonstructure_ und _auengebiet_teilobjekt_kb2_.
+|multilingualtext| Modèle _LocalisationCH_V1_
+|localisedtext| Elément _structure_ dans _LocalisationCH_V1_
+|typ_catalogue| Classe définie dans le modèle _Auengebiete_Codelisten_V1_1_, étend la classe _CatalogueObjects_V1.Catalogues.Item_
+|typ_catref| Classe définie dans le modèle _Auengebiete_Codelisten_V1_1_, référence _typ_catalogue_
+|multilingualmtext|Utilisé dans l'objet _BasisObjekt.Mutationsgrund_. Défini dans le modèle _LocalisationCH_V1_.
+|localisedMText|Est utilisé dans _multilingualmtext_. Défini dans le modèle _LocalisationCH_V1_.
+|polygonstructure|La structure est définie dans le modèle _Auengebiete_KB2_, est basé sur _polygon_ du modèle _GeometryCHLV95_V1_
+|amultipolygon|Cette table représente un _Multipolygon_. Elle est à mi-chemin entre la table _polygonstructure_ et la table _auengebiet_teilobjekt_kb2_.
 
 |=========================================================
 
-Zum anderen stammen zusätzliche Tabellen beispielsweise aus Ergänzungen/Erweiterungen des Beispielmodelles weiter oben. Dies ist der Fall für die Klasse _BasisObjekt_, die durch die Klasse _Auengebiet_KB2_ erweitert wird.
+D'autre part, des tables supplémentaires proviennent par exemple de compléments/extensions du modèle exemple présenté plus haut. C'est le cas de la classe _BasisObjekt_, qui est étendue par la classe _Auengebiet_KB2_.
 
 === Domänenimport
 
