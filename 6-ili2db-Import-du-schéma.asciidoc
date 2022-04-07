@@ -15,51 +15,51 @@ Par "import simple", nous entendons ici que l'outil d'importation de schémas es
 L'import de schéma le plus simple lit le modèle INTERLIS et crée les tableaux dans la base de données à partir de celui-ci. Si la géodatabase n'existe pas encore, elle est préalablement créée. Outre le modèle INTERLIS, l'outil a encore besoin des deux paramètres suivants :
 
 ----
---schemaimport: Dieser Parameter veranlasst, dass ein Schema in der Datenbank erstellt wird
---dbfile: Dieser Parameter enthält den Pfad zur (Geo-)Datenbank 
+--schemaimport: Ce paramètre implique la création d'un schéma dans la base de données
+--dbfile: Ce paramètre contient le chemin d'accès à la base de données (géographique)
 ----
 
-*Konkretes Beispiel: öffnen Sie die Kommandozeile und passen Sie die Pfade im folgenden Code an. In diesem Kapitel wird das Modell ili Level 1 verwendet:*
+*Exemple concret : ouvrez la ligne de commande et adaptez les chemins d'accès dans le code suivant. Dans ce chapitre, nous utilisons le modèle ili Level 1 :*
 
 ----
 java -jar ili2gpkg-4.6.0.jar --schemaimport --dbfile <path/geodatabase.gdb> <path/ilimodel.ili>
 ----
 
-*Führe den Code aus*
+*Exécutez le code*
 
-Das Tool wird die Tabellen erstellen, wenn sie noch nicht existieren.
+L'outil va créer les tables si elles n'existent pas encore.
 
 [width="95%",cols="1a,1a",options="header"]
 |=========================================================
-|Quelle |Resultat
+|Source |Résultat
 
-|INTERLIS Modell _Auengebiete_KB1_. Wir haben hier zwei Domänen, zwei Klassen sowie eine Assoziation.
+|Modèle INTERLIS _Auengebiete_KB1_. Nous avons ici deux domaines, deux classes ainsi qu'une association.
 
 image::Image-271021-031402.279.png[]
 |
 
-*Öffne die Database und kontrolliere das Resultat*
+*Ouvrez la base de données et contrôlez le résultat*
 
-Die verschiedenen Tabellen können z.B. in QGIS geöffnet werden. In diesem Fall wurden zwei Tabellen kreiert. Die Tabellen _Auengebiet_Teilobjekt_KB1_ und _Auengebiet_KB1_ entsprechen den Klassen aus dem INTERLIS Modell.
+Les différentes tables peuvent être ouvertes dans QGIS, par exemple. Dans ce cas, deux tables ont été créées. Les tables _Auengebiet_Teilobjekt_KB1_ et _Auengebiet_KB1_ correspondent aux classes du modèle INTERLIS.
 
-Tabellen generiert im gpkg File für ili Level 1:
+Tables générées dans le fichier gpkg pour ili Level 1 :
 
 image::Image-191021-094011.710.png[]
 
-Die Tabellen _T_ILI2DB_* wurden automatisch kreiert und dienen dazu INTERLIS Metadaten zu speichern.
+Les tables _T_ILI2DB_* ont été créées automatiquement et servent à stocker les métadonnées INTERLIS.
 
 |=========================================================
 
 
-==== ili2pg Besonderheit
+==== Particularité ili2pg
 
-Es gibt eine Besonderheit, die nur für PostGIS gilt. Wenn das Tool _ili2pg_ verwendet wird, müssen der Benutzer und das Passwort der Datenbank angegeben werden. Dafür werden die folgenden Parameter verwendet:
+Il y a une particularité qui ne vaut que pour PostGIS. Si l'outil _ili2pg_ est utilisé, l'utilisateur et le mot de passe de la base de données doivent être indiqués. Les paramètres suivants sont utilisés pour cela :
 
-`+--dbusr+` und `+--dbpwd+`
+`+--dbusr+` et `+--dbpwd+`
 
-Ferner muss anstelle der Zieldatei die Postgres-Datenbank angegeben werden, dies geschieht mit dem Parameter `+--dbdatabase+`.
+En outre, la base de données Postgres doit être indiquée à la place du fichier cible, ce qui se fait avec le paramètre `+--dbdatabase+`.
 
-Beispiel:
+Exemple:
 
 ----
 java -jar ili2pg.jar --schemaimport --dbdatabase <dbName> --dbusr <User> --dbpwd <Passwort> <path/ilimodel.ili>
