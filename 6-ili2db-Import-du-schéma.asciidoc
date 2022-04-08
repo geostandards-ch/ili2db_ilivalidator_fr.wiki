@@ -260,13 +260,13 @@ image::Image-191021-095342.852.png[]
 
 == Multilingual
 
-Die CHBase-Modellierungsbausteine ermöglichen es, Attribute als _multilingual_, also in mehreren Sprachen zu definieren.
+Les briques de modélisation CHBase permettent de définir les attributs comme _multilingues_, c'est-à-dire dans plusieurs langues.
 
-Im folgenden Beispiel wird das Werkzeug _ili2gpkg_ standardmässig (ohne besondere Einstellungen) auf dem INTERLIS Level 2 Modell (siehe https://github.com/geostandards-ch/ili2db_ilivalidator_de/wiki/4-Testdatens%C3%A4tze[Kapitel 4]) verwendet, das ein Attribut _multilingual_ enthält.
+Dans l'exemple suivant, l'outil _ili2gpkg_ est utilisé par défaut (sans paramètres particuliers) sur le modèle INTERLIS Level 2 (voir https://github.com/geostandards-ch/ili2db_ilivalidator_fr/wiki/4-Donn%C3%A9es-de-test[Chapitre 4]), qui contient un attribut _multilingual_.
 
-Das INTERLIS-Glossar kann hilfreich sein, um bestimmte Begriffe zu erklären.:
+Le glossaire INTERLIS peut être utile pour expliquer certains termes:
 
-https://www.interlis.ch/download/interlis2/ili23_glossar_d.pdf[Link - INTERLIS Glossar]
+https://www.interlis.ch/download/interlis2/ili23_glossaire_f.pdf[Lien - glossaire INTERLIS]
 
 ----
 java -jar ili2gpkg.jar --schemaimport --dbfile Level2_auengebiete_multilingual.gpkg Auengebiete_KB2.ili
@@ -274,40 +274,40 @@ java -jar ili2gpkg.jar --schemaimport --dbfile Level2_auengebiete_multilingual.g
 
 [width="95%",cols="a,a",options="header"]
 |=========================================================
-|Quelle |Resultat
+|Source |Résultat
 
 |
-Das Modell _LokalisierungCH_V1_ enthält unter anderem die INTERLIS-Struktur _MultilingualText_:
+Le modèle _LocalisationCH_V1_ contient notamment la structure INTERLIS _MultilingualText_ :
 
 image::schema_multilingual_1.PNG[]
 
-Diese Struktur besteht aus einem BAG OF der INTERLIS-Struktur _LocalisedText_:
+Cette structure se compose d'un BAG OF de la structure INTERLIS _LocalisedText_ :
 
 image::schema_multilingual_2.PNG[]|
 
-Resultat im GPKG für das Attribut _Mutationsgrund_:
+Résultat dans le GPKG pour l'attribut _Mutationsgrund_ :
 
-Standardmässig generieren das Tool _ili2db_ zwei zusätzliche Tabellen _multilingualtext_ und _localisedtext_.
+Par défaut, l'outil _ili2db_ génère deux tables supplémentaires _multilingualtext_ et _localisedtext_.
 
 image::schema_multilingual_3.PNG[]
 
-Die Tabelle _localisedtext_ enthält die Werte (Attribut _atext_) in den verschiedenen Sprachen (Attribut _alanguage_):
+La table _localisedtext_ contient les valeurs (attribut _atext_) dans les différentes langues (attribut _alanguage_) :
 
 image::schema_multilingual_4.PNG[]
 
 |=========================================================
 
-Darüber hinaus wird die Verwendung des Tools mit Standardeinstellungen (siehe oben) auch eine Vereinfachung dieser komplexen Modellierung generieren. Die Klasse _Auengebiet_KB2_ enthält ausserdem zusätzliche Spalten für die verschiedenen Sprachen des Attributs  _Mutationsgrund_:
+En outre, l'utilisation de l'outil avec des paramètres par défaut (voir ci-dessus) générera également une simplification de cette modélisation complexe. En effet, la classe _Auengebiet_KB2_ contient en plus des colonnes supplémentaires pour les différentes langues de l'attribut _Mutationsgrund_ :
 
 image::schema_multilingual_5.PNG[]
 
-Es gibt zwei Möglichkeiten, diese Vereinfachung zu aktivieren: standardmässig wird _smart1inheritance_ angewendet oder mithilfe des folgenden Parameters:
+Il y a deux façons d'activer cette simplification : par défaut, _smart1inheritance_ est appliqué ou à l'aide du paramètre suivant :
 
 ----
 --expandMultilingual
 ----
 
-Zum Beispiel mit dem folgenden Kommando:
+Par exemple, avec la commande suivante :
 
 ----
 java -jar ili2gpkg.jar --schemaimport --expandMultilingual --dbfile Level2_auengebiete_expM.gpkg Auengebiete_KB2.ili
@@ -316,9 +316,9 @@ java -jar ili2gpkg.jar --schemaimport --expandMultilingual --dbfile Level2_aueng
 
 == MultiLine / MultiSurface
 
-Wenn die Geometrie als _MultiLine_ oder _MultiSurface_ definiert ist, wird eine Multipart-Klasse in der Datenbank erstellt.
+Si la géométrie est définie comme _MultiLine_ ou _MultiSurface_, une classe Multipart doit être créée dans la base de données.
 
-Im folgenden Beispiel wird das Tool _ili2gpkg_ standardmässig (ohne besondere Einstellungen) auf dem INTERLIS Level 2 Modell verwendet, welches ein Attribut _MultiSurface_ names _Geo_Obj_ enthält.
+Dans l'exemple suivant, l'outil _ili2gpkg_ est utilisé par défaut (sans paramètres particuliers) sur le modèle INTERLIS Level 2, qui contient un attribut _MultiSurface_ nommé _Geo_Obj_.
 
 ----
 java -jar ili2gpkg.jar --schemaimport --dbfile Level2_auengebiete_MultiSurf.gpkg Auengebiete_KB2.ili
@@ -326,43 +326,43 @@ java -jar ili2gpkg.jar --schemaimport --dbfile Level2_auengebiete_MultiSurf.gpkg
 
 [width="95%",cols="a,a",options="header"]
 |=========================================================
-|Quelle |Resultat
+|Source |Résultat
 
-|Wir sehen hier, dass die Klasse _Auengebiet_Teilobjekt_KB2_ als Multipart definiert ist:
+|Nous voyons ici que la classe _Auengebiet_Teilobjekt_KB2_ est définie comme multipart :
 
 image::schema_multipart_1.PNG[]
 
-Im CH-Base Modell _GeometryCHLV95_V1_ sehen wir, dass die Struktur besteht aus einem BAG OF der INTERLIS-Struktur _SurfaceStructure_ besteht:
+Dans le modèle CH-Base _GeometryCHLV95_V1_, nous voyons que la structure se compose d'un BAG OF de la structure INTERLIS _SurfaceStructure_ :
 
 image::schema_multipart_2.PNG[]
 |
 
-Standardmässig erstellt das ili2gpkg-Tool diese Elemente separat: die Tabelle _multisurface_ und die Polygonklasse _surfacestructure_, die die single part-Geometrien enthalten wird.
+Par défaut, l'outil _ili2gpkg_ crée ces éléments séparément : la table _multisurface_ et la classe de polygones _surfacestructure_, qui contiendra les géométries single part.
 
 image::schema_multipart_3.PNG[]
 
-Attribute von _multisurface_:
+Attributs de _multisurface_:
 
 image::schema_multipart_4.PNG[]
 
-Attribute von _surfacestructure_:
+Attributs de _surfacestructure_:
 
 image::schema_multipart_5.PNG[]
 
-Mithilfe von Primär- und Fremdschlüsseln stellt das Tool Beziehungen zwischen Objekten.
+L'outil établit des relations entre les objets à l'aide de clés primaires et étrangères.
 |=========================================================
 
-Es ist jedoch wichtig zu erwähnen, dass während des Schema Importes auch wieder eine Vereinfachung stattgefunden hat: die Klasse _Auengebiet_Teilobjekt_KB2_ ist selbst eine Polygonklasse. Dies ermöglicht es, Multipart-Objekte direkt hier zu speichern, ohne die Klassen _multisurface_ und _surfacestructure_ zu verwenden:
+Il est cependant important de mentionner qu'une simplification a également eu lieu pendant l'importation du schéma : la classe _Auengebiet_Teilobjekt_KB2_ est elle-même une classe polygonale. Cela permet de stocker des objets multipart directement ici, sans utiliser les classes _multisurface_ et _surfacestructure_ :
 
 image::schema_multipart_6.PNG[]
 
-Es gibt zwei Möglichkeiten, diese Vereinfachung zu aktivieren: standardmässig wird _smart1inheritance_ angewendet oder mithilfe des folgenden Parameters:
+Il y a deux façons d'activer cette simplification : par défaut, _smart1inheritance_ est appliqué ou à l'aide du paramètre suivant :
 
 ----
 --coalesceMultiSurface
 ----
 
-Zum Beispiel mit dem folgenden Kommando:
+Par exemple, avec la commande suivante :
 
 ----
 java -jar ili2gpkg.jar --schemaimport --coalesceMultiSurface --dbfile Level2_auengebiete_coalMultiSrf.gpkg Auengebiete_KB2.ili
@@ -370,9 +370,9 @@ java -jar ili2gpkg.jar --schemaimport --coalesceMultiSurface --dbfile Level2_aue
 
 == CatalogueReference / MandatoryCatalogueReference
 
-Wenn der Wert eines Attributs auf eine Liste von Codes beschränkt ist, wird häufig ein Katalog verwendet. Kataloge ermöglichen, die zu verwendenden Codes sowie ihre Bedeutungen in mehreren Sprachen zu definieren. Kataloge werden meistens in einer XML-Datei geliefert, die an das INTERLIS-Modell angehängt ist.
+Lorsque la valeur d'un attribut est limitée à une liste de codes, on utilise souvent un catalogue. Les catalogues permettent de définir les codes à utiliser ainsi que leurs significations dans plusieurs langues. Les catalogues sont généralement fournis dans un fichier XML attaché au modèle INTERLIS.
 
-Im folgenden Beispiel wird das Werkzeug ili2gpkg standardmässig (ohne besondere Einstellungen) auf dem INTERLIS Level 2 Modell verwendet, bei welchem das Attribut _Typ_ eine _CatalogueReference_ enthält.
+Dans l'exemple suivant, l'outil _ili2gpkg_ est utilisé par défaut (sans paramètre particulier) sur le modèle INTERLIS Level 2, pour lequel l'attribut _Typ_ contient une _CatalogueReference_.
 
 ----
 java -jar ili2gpkg.jar --schemaimport --dbfile Level2_auengebiete_CatRef.gpkg Auengebiete_KB2.ili
@@ -380,38 +380,38 @@ java -jar ili2gpkg.jar --schemaimport --dbfile Level2_auengebiete_CatRef.gpkg Au
 
 [width="95%",cols="a,a",options="header"]
 |=========================================================
-|Quelle |Resultat
+|Source |Résultat
 
-|Wir sehen hier, dass das Attribut _Typ_ der Klasse _Auengebiet_Teilobjekt_KB2_ als Catalogue (_TYP_CatRef_) definiert ist:
+|Nous voyons ici que l'attribut _Typ_ de la classe _Auengebiet_Teilobjekt_KB2_ est défini comme Catalogue (_TYP_CatRef_) :
 
 image::schema_catalogue_1.PNG[]
 
-Der Katalog _TYP_CatRef_ wird im Modell CatalogueObjects_V1 definiert. Der Katalog verweist auf die Klasse _TYP_Catalogue_, die die beiden Attribute _Code_ und _Description_ enthält:
+Le catalogue _TYP_CatRef_ est défini dans le modèle CatalogueObjects_V1. Le catalogue fait référence à la classe _TYP_Catalogue_ qui contient les deux attributs _Code_ et _Description_ :
 
 image::schema_catalogue_2.PNG[]
 
-Die Klasse _TYP_Catalogue_ ist eine Erweiterung der Klasse _Item_, die aus dem Modell CH Basis _CatalogueObjects_V1_ stammt.
+La classe _TYP_Catalogue_ est une extension de la classe _Item_, qui provient du modèle CH Base _CatalogueObjects_V1_.
 
-Ausserdem fällt auf, dass das Attribut _Description_ vom Typ _multilingual_ ist (siehe Kapitel https://github.com/geostandards-ch/ili2db_ilivalidator_de/wiki/6-ili2db-Schema-Import#multilingual[_Multilingual_]).
+En outre, on remarque que l'attribut _Description_ est de type _multilingual_ (voir chapitre https://github.com/geostandards-ch/ili2db_ilivalidator_fr/wiki/6-ili2db-Import-du-sch%C3%A9ma#multilingual[_Multilingue_]).
 |
 
-Standardmässig erstellt das ili2gpkg-Tool diese Elemente separat: zwei Tabellen _typ_catalogue_ und _typ_catref_ werden erstellt, um der INTERLIS-Modellierung zu entsprechen.
+Par défaut, l'outil _ili2gpkg_ crée ces éléments séparément : deux tables _typ_catalogue_ et _typ_catref_ sont créées pour correspondre à la modélisation INTERLIS.
 
 image::schema_catalogue_3.PNG[]
 
-Attribute von _typ_catref_:
+Attributs de _typ_catref_:
 
 image::schema_catalogue_4.PNG[]
 
-Attribute von _typ_catalog_:
+Attributs de _typ_catalog_:
 
 image::schema_catalogue_5.PNG[]
 
-Mithilfe von Primär- (_T_Id_) und Fremdschlüsseln (_areference_) können Beziehungen zwischen Objekten hergestellt werden.
+Les relations entre les objets peuvent être établies à l'aide de clés primaires (_T_Id_) et étrangères (_areference_).
 |=========================================================
 
-Die Standardverwendung (ohne besondere Einstellung), bei der die Strategie _smart1Inheritance_ angewendet wird, sowie das folgende Parameter...
+L'utilisation standard (sans paramètre particulier), dans laquelle la stratégie _smart1Inheritance_ est appliquée, ainsi que le paramètre suivant...
 ----
 --coalesceCatalogueRef
 ----
-...ermöglicht eine Vereinfachung der Modellierung. Es wird nur die zusätzliche Tabelle _typ_catalogue_ verwendet. Sie ist direkt mit dem entsprechenden Attribut _typ_ in der Klasse _Auengebiet_KB2_ verknüpft.
+...permettent de simplifier la modélisation. Seule la table supplémentaire _typ_catalogue_ est utilisée. Elle est directement liée à l'attribut correspondant _typ_ dans la classe _Auengebiet_KB2_.
