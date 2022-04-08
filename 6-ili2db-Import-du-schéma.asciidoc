@@ -116,18 +116,17 @@ L'origine de ces différentes tables est expliquée ici :
 
 D'autre part, des tables supplémentaires proviennent par exemple de compléments/extensions du modèle exemple présenté plus haut. C'est le cas de la classe _BasisObjekt_, qui est étendue par la classe _Auengebiet_KB2_.
 
-=== Domänenimport
+=== Import de domaines
 
-Beim Schema-Import besteht die Option neben dem Datenbank Schema auch noch zusätzliche Tabellen zu importieren, welche Domänen enthalten. 
-Im Folgenden werden wir ein einfaches Beispiel eines Domänen-Importes vorstellten und verweisen für weiterführende Information zum Importieren von Domänen auf die ausführliche Dokumentation: https://github.com/claeis/ili2db/blob/master/docs/ili2db.rst#aufz%C3%A4hlungen
+Lors de l'importation de schémas, il est possible d'importer non seulement le schéma de la base de données, mais aussi des tables supplémentaires contenant des domaines. Nous présentons ci-dessous un exemple simple d'importation de domaines et renvoyons à la documentation détaillée pour de plus amples informations sur l'importation de domaines: https://github.com/claeis/ili2db/blob/master/docs/ili2db.rst#aufz%C3%A4hlungen
 
-Mit der folgenden Option kann eine Tabelle pro Domäne erstellt werden:
+L'option suivante permet de créer une table par domaine :
 
 ----
 --createEnumTabs
 ----
 
-Zum Beispiel:
+Par exemple:
 
 ----
 java -jar ili2gpkg.jar --schemaimport --createEnumTabs --dbfile Level1_auengebiete_enumT.gpkg Auengebiete_KB1.ili
@@ -135,22 +134,22 @@ java -jar ili2gpkg.jar --schemaimport --createEnumTabs --dbfile Level1_auengebie
 
 [width="95%",cols="a,a",options="header"]
 |=========================================================
-|Quelle |Resultat
+|Source |Résultat
 
 |
-Die Werten von DesignationType und IUCNCategory:
+Les valeurs de DesignationType et IUCNCategory :
 
 image::Image-271021-032304.245.png[]|
 
-"designationtype" und "iucncategory" sind Domäne im ili File und werden als Tabelle modeliert:
+"designationtype" et "iucncategory" sont des domaines dans le fichier ili et sont modélisés sous forme de table :
 
 image::Image-191021-095248.368.png[]
 
 
 
-Diese Tabellen werden mit Werten aus den Domänen gefüllt.
+Ces tableaux sont remplis avec des valeurs provenant des domaines.
 
-Resulat im GPKG für DesignationType:
+Résultat dans le fichier GPKG pour DesignationType :
 
 image::Image-191021-095435.407.png[]
 
