@@ -157,42 +157,42 @@ image::Image-191021-095435.407.png[]
 
 
 
-==== ili2fgdb Besonderheit
-Die Übertragung von Domänen von INTERLIS in die ESRI-Welt kann nicht direkt erfolgen, sondern muss über Tabellen geschehen, die anschliessend in ArcGIS zu Domänen konvertiert werden. Die Option Domänen-Import des Tool _ili2fgdb_ erstellt somit einzig Tabellen, die anschliessend für die Arbeit in ArcGIS z. B. für die Erzeugung von Domänen verwendet werden können (siehe https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/table-to-domain.htm).
+==== Particularité ili2fgdb
+Le transfert de domaines INTERLIS dans le monde ESRI ne peut pas se faire directement, mais doit se faire par le biais de tables qui sont ensuite converties en domaines dans ArcGIS. L'option d'importation de domaines de l'outil _ili2fgdb_ crée donc uniquement des tables qui peuvent ensuite être utilisées pour le travail dans ArcGIS, par exemple pour la création de domaines (siehe https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/table-to-domain.htm).
 
 === Association
 
-Beim Schema-Import besteht die Option neben dem Datenbank Schema auch noch Beziehungen zwischen Objekten von Tabellen zu definieren. Solche Beziehungen werden ebenfalls im INTERLIS-Modell definiert. Im folgenden Beispiel ist die Kardinalität zwischen _Auengebiet_Teilobjekt_ und _Auengebiet_Teilobjet_KB1_ 1:n:
+Lors de l'importation de schémas, il est possible de définir, outre le schéma de la base de données, des relations entre les objets des tables. De telles relations sont également définies dans le modèle INTERLIS. Dans l'exemple suivant, la cardinalité entre _Auengebiet_Teilobjekt_ et _Auengebiet_Teilobjet_KB1_ est 1:n :
 
-.Eine Assoziation im ili File
+.Une association dans le fichier ili
 image::7_ili2fgdb-9cbb5.png[]
 
 
-Es ist interessant zu sehen, wie es in der gpkg mit einem Fremdschlüssel _Auengebiet_ modelliert wird:
+Il est intéressant de voir comment l'association est modélisée dans le gpkg avec une clé étrangère _Auengebiet_:
 
-.Fremdschlüssel für Auengebiet in der Tabelle _auengebiet_teilobjekt_kb1_
+.Clé étrangère pour la zone alluviale (Auengebiet) dans la table _auengebiet_teilobjekt_kb1_
 image::Image-191021-104733.763.png[]
 
 
-Wenn die Kardinalität vom Typus n:m wäre, erstellt das Tool _ili2gpkg_ automatisch eine Zwischentabelle.
+Si la cardinalité était de type n:m, l'outil _ili2gpkg_ crée automatiquement une table de relations intermédiaire.
 
-Die vollständige Dokumentation zum Thema Association finden unter folgendem Link: https://github.com/claeis/ili2db/blob/master/docs/ili2db.rst#beziehungen
+La documentation complète sur les associations est disponible en cliquant sur le lien suivant: https://github.com/claeis/ili2db/blob/master/docs/ili2db.rst#beziehungen
 
 === Extends
 
-Da in INTERLIS die Vererbung zwischen Klassen von unterschiedlichem Typ möglich ist, können die _ili2db_-Tools die Klassen auf unterschiedliche Arten importieren.
+Comme INTERLIS permet l'héritage entre différentes classes, les outils _ili2db_ peuvent importer les classes de différentes manières.
 
-Die vollständige Dokumentation ist hier verfügbar: https://github.com/claeis/ili2db/blob/master/docs/ili2db.rst#vererbung
+La documentation complète est disponible ici: https://github.com/claeis/ili2db/blob/master/docs/ili2db.rst#vererbung
 
 ==== Extends: noSmartMapping
 
-Wenn eine Klasse von einer anderen Klasse erben soll, kann mit dem Option “noSmartMapping” definiert werden, ob sowohl von der erbende als auch von der vererbenden Klasse eine Tabelle erstellt werden soll.
+Si une classe doit hériter d'une autre classe, l'option "noSmartMapping" permet de définir si une table doit être créée à la fois pour la classe qui hérite et pour la classe qui transmet.
 
-Erweitert beispielsweise die Klasse B die Klasse A, so bewirkt das Setzen des Parameters “noSmartMapping”, dass für jede Klasse eine Tabelle erstellt wird, also eine Tabelle A und eine Tabelle B. Entfällt hingegen dieser Parameter, so wird nur die Tabelle B erstellt.  
+Si, par exemple, la classe B étend la classe A, l'activation du paramètre "noSmartMapping" entraîne la création d'une table pour chaque classe, c'est-à-dire une table A et une table B. En revanche, si ce paramètre est supprimé, seul la table B sera créée.   
 
-Alle strukturellen Abbildungsoptimierungen werden ausgeschaltet. Deswegen werden alle Strukturen erstellt.
+Toutes les optimisations de modélisation sont désactivées. C'est pourquoi toutes les structures sont créées. 
 
-Zum Beispiel:
+Par exemple:
 
 ----
 java -jar ili2gpkg.jar --schemaimport --noSmartMapping --dbfile Level2_noSmartM.gpkg Auengebiete_KB2.ili
@@ -200,19 +200,19 @@ java -jar ili2gpkg.jar --schemaimport --noSmartMapping --dbfile Level2_noSmartM.
 
 [width="95%",cols="a,a",options="header"]
 |=========================================================
-|Quelle |Resultat
+|Source |Résultat
 
 |
-Die Klasse BasisObjekt ist in der ili-Datei vorhanden und wird durch die Klasse Auengebiet_KB2 erweitert.
+La classe BasisObjekt est présente dans le fichier ili et est étendue par la classe Auengebiet_KB2.
 
 image::Image-271021-034922.435.png[]|
 
 
-Der links genannte Aufruf erstellt das Schema, ohne die "Extends" zu berücksichtigen. Die Tabelle _BasisObjekt_ wird erstellt.
+La commande de gauche crée le schéma sans tenir compte des "extensions". La table _BasisObjekt_ est créée.
 
 image::Image-191021-092528.999.png[]
 
-Attribute von Tabelle _BasisObjekt_:
+Attributs de la table _BasisObjekt_:
 
 image::Image-191021-095048.987.png[]
 
