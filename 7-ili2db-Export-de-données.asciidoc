@@ -2,21 +2,21 @@ ifdef::env-github[]
 :imagesdir: https://github.com/geostandards-ch/ili2db_ilivalidator_de/wiki/images
 endif::[]
 
-Dieses Kapitel beschreibt wie man mittels Tools der Familie _ili2db_, Daten aus einer Datenbank exportieren kann.
+Ce chapitre décrit comment exporter des données en INTERLIS depuis une base de données à l'aide des outils de la famille _ili2db_.
 
 == Einfacher Export
-Am einfachsten lassen sich die Daten mit dem folgenden Befehl exportieren.
+La manière la plus simple d'exporter les données est d'utiliser la commande suivante.
 
 ----
 java -jar ili2fgdb.jar --export --models <path/ilimodel.ili> --dbfile <path/geodatabase.gdb> <path/output.xtf>
 ----
 
-=== INTERLIS 1 oder 2
+=== INTERLIS 1 ou 2
 
-Um die für den Export verwendete Version von INTERLIS zu definieren, muss einfach die Dateinamenerweiterung geändert werden. ".itf" für INTERLIS 1, ".xtf" für INTERLIS 2.
+Pour définir la version d'INTERLIS utilisée pour un export, il suffit de modifier l'extension du nom de fichier. ".itf" pour INTERLIS 1, ".xtf" pour INTERLIS 2.
 
-== Datenexport Parameters
-Der Parameter _--models_ kann ersetzt werden durch einen der folgenden Parameter, um eine flexiblere Auswahl der zu exportierenden Daten zu ermöglichen:
+== Paramètres de l'export des données
+Le paramètre _--models_ peut être remplacé par l'un des paramètres suivants afin de permettre une sélection plus flexible des données à exporter :
 
  * --topics
  * --baskets
@@ -24,28 +24,28 @@ Der Parameter _--models_ kann ersetzt werden durch einen der folgenden Parameter
 
 
 === Topics
-Beim Export mittels dem Parameter _--topics_ werden alle Baskets des gegebenen Topics exportiert. Sollen mehrere Topics exportiert werden, können diese durch ein Semikolon getrennt aufgelistet werden. Es muss der qualifizierte Topic-Name (Model.Topic) verwendet werden.
+Lors d'un export avec le paramètre _--topics_, tous les Baskets du Topic donné sont exportés. Si plusieurs topics doivent être exportés, ils peuvent être listés et séparés par un point-virgule. Le nom du topic complet (Model.Topic) doit être utilisé.
 
 ----
 java -jar ili2fgdb.jar --export --topics Auengebiete_KB2.Auengebiete_KB --dbfile <path/geodatabase.gdb> <path/output.xtf>
 ----
 
-Wenn die Datenbank erstellt werden muss, müssen neben den oben erwähnten Parameter auch die Parameter --createBasketCol und --schemaimport verwendet werden.
+Si la base de données doit être créée, il faut utiliser, en plus des paramètres mentionnés ci-dessus, les paramètres --createBasketCol et --schemaimport.
 
 === Baskets
 
-Beim Export mittels dem Parameter _--basket_ können die Daten von bestimmten Baskets exportiert werden. Dies geschieht durch Anfügen der entsprechenden Basket-ID (BID) als Parameter. Mehrere Baskets können durch ein Semikolon getrennt aufgelistet werden.
-Im Folgenden Beispiel sollen nur die Daten vom Basket 1 und Basket 2 exportiert werden. Dies geschieht über das folgende Kommando:
+Lors d'un export au moyen du paramètre _--basket_, les données de certains Baskets peuvent être exportées. Pour ce faire, il suffit d'ajouter l'identifiant du basket correspondant (BID) en tant que paramètre. Plusieurs baskets peuvent être listés et séparés par un point-virgule.
+Dans l'exemple suivant, seules les données du basket 1 et du basket 2 doivent être exportées. Cela se fait à l'aide de la commande suivante :
 
 ----
 java -jar ili2fgdb.jar --export --baskets 1;2 --dbfile <path/geodatabase.gdb> <path/output.xtf>
 ----
 
-Wenn zeitgleich zum Export die Datenbank erstellt werden muss, müssen neben den oben erwähnten Parameter auch die Parameter _--createBasketCol_ und _--schemaimport_ verwendet werden.
+Si la base de données doit être créée en même temps que l'exportation, les paramètres _--createBasketCol_ et _--schemaimport_ doivent être utilisés en plus des paramètres mentionnés ci-dessus.
 
 === Dataset
 
-Beim Export mittels dem Parameter _--dataset_ kann das Datenset definiert werden, welches exportiert werden soll. Dies geschieht durch Anfügen des entsprechenden Namens/Identifikators. Mehrere Datasets können durch ein Semikolon getrennt aufgelistet werden .
+Lors d'un export au moyen du paramètre _--dataset_, il est possible de définir le set de données qui doit être exporté. Cela se fait en ajoutant le nom/identifiant correspondant. Plusieurs datasets peuvent être listés, séparés par un point-virgule.
 
 ----
 java -jar ili2fgdb.jar --export --dataset vd;zh --dbfile <path/geodatabase.gdb> <path/output.xtf>
