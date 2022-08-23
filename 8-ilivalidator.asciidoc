@@ -107,6 +107,11 @@ Les fichiers de log sont disponibles dans le dossier indiqué une fois la valida
 
 image::Image-221121-045223.727.png[]
 
+== Fichier de configuration
+
+Le champ _Configuration file_ permet de définir un fichier de configuration qui contient une description des contrôles spécifique à faire ou à ne pas faire sur des éléments précis du modèle.
+...
+
 == Scope of data
 
 Si le champ _Scope of data_ est activé, les références externes, qui sont par exemple enregistrées dans un fichier xml, sont prises en compte. Ce fichier doit être présent, sinon l'outil ne peut pas valider les données et un message d'erreur correspondant apparaît.
