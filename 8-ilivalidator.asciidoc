@@ -97,6 +97,8 @@ Un attribut obligatoire ne peut pas être vide.
 
 Si des erreurs sont détectées, le journal donne quelques détails sur leurs causes et leur emplacement.
 
+Le lien suivant contient des informations supplémenaires sur le type d'erreurs qui peut être rencontré: https://github.com/claeis/ilivalidator/blob/master/docs/ilivalidator.rst#hinweise-zu-fehlermeldungen
+
 == Log File
 
 Pour créer un fichier de log, il faut remplir au moins un des deux champs _Fichier journal_ ou _Fichier Xtflog_.
