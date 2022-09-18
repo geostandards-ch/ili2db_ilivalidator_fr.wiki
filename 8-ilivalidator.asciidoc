@@ -114,6 +114,7 @@ image::Image-221121-045223.727.png[]
 Le champ _Configuration file_ permet de définir un fichier de configuration qui contient une description des contrôles spécifiques à faire ou à ne pas faire sur des éléments précis du modèle.
 
 Prenons comme exemple le modèle _Auengebiete_KB1.xtf_, dans lequel deux erreurs ont été introduites :
+
 * L’attribut _ObjNummer_, qui est obligatoire dans le modèle, est renseigné à NULL pour un objet:
 
 image::ilivalidator_6.PNG[]
@@ -162,6 +163,7 @@ type="warning"
 Si on utilise à nouveau l'outil _iliValidator_, mais en définissant le paramètre _Configuration file_, la validation fonctionne sans erreur :
 
 image::ilivalidator_9.PNG[]
+
 image::ilivalidator_10.PNG[]
 
 == Scope of data
