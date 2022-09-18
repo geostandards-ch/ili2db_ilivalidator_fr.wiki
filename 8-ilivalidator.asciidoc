@@ -109,8 +109,32 @@ image::Image-221121-045223.727.png[]
 
 == Fichier de configuration
 
-Le champ _Configuration file_ permet de définir un fichier de configuration qui contient une description des contrôles spécifique à faire ou à ne pas faire sur des éléments précis du modèle.
-...
+Le champ _Configuration file_ permet de définir un fichier de configuration qui contient une description des contrôles spécifiques à faire ou à ne pas faire sur des éléments précis du modèle.
+
+Prenons comme exemple le modèle _Auengebiete_KB1.xtf_, dans lequel deux erreurs ont été introduites :
+* L’attribut _ObjNummer_, qui est obligatoire dans le modèle, est renseigné à NULL pour un objet:
+
+image::ilivalidator_6.PNG[]
+
+* L’attribut _Inkraftsetzungsdatum_, qui est de type XMLDate, est remplacé par une valeur non valide « leer »:
+
+image::ilivalidator_7.PNG[]
+
+Avec ces ajouts, l’outil _iliValidator_ fait logiquement ressortir les erreurs suivantes :
+
+image::ilivalidator_8.PNG[]
+
+Nous allons maintenant utiliser un fichier de configuration dans lequel nous définissons deux exceptions pour que ces erreurs ne sortent qu’en _warning_ :
+* Sur l’attribut _ObjNummer_, multiplicity = _warning_: les erreurs de la vérification de multiplicité sur cet attribut sortent en avertissement
+* Sur l’attribut _Inkraftsetzungsdatum_, type= _warning_: si une valeur attributaire ne respecte pas le type de l’attribut, l’erreur sort en avertissement
+
+En remplaçant _warning_ par _off_, ces erreurs ne sortiraient pas du tout dans le logfile.
+Le fichier de configuration (format TOML) est le suivant :
+
+Si on utilise à nouveau l'outil _iliValidator_, mais en définissant le paramètre _Configuration file_, la validation fonctionne sans erreur :
+
+image::ilivalidator_9.PNG[]
+image::ilivalidator_10.PNG[]
 
 == Scope of data
 
