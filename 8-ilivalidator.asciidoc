@@ -116,7 +116,7 @@ Prenons comme exemple le modèle _Auengebiete_KB1.xtf_, dans lequel deux erreurs
 
 image::ilivalidator_6.PNG[]
 
-* L’attribut _Inkraftsetzungsdatum_, qui est de type XMLDate, est remplacé par une valeur non valide « leer »:
+* L’attribut _Inkraftsetzungsdatum_, qui est de type XMLDate, est remplacé par une valeur non valide _leer_:
 
 image::ilivalidator_7.PNG[]
 
@@ -125,11 +125,36 @@ Avec ces ajouts, l’outil _iliValidator_ fait logiquement ressortir les erreurs
 image::ilivalidator_8.PNG[]
 
 Nous allons maintenant utiliser un fichier de configuration dans lequel nous définissons deux exceptions pour que ces erreurs ne sortent qu’en _warning_ :
+
 * Sur l’attribut _ObjNummer_, multiplicity = _warning_: les erreurs de la vérification de multiplicité sur cet attribut sortent en avertissement
 * Sur l’attribut _Inkraftsetzungsdatum_, type= _warning_: si une valeur attributaire ne respecte pas le type de l’attribut, l’erreur sort en avertissement
 
 En remplaçant _warning_ par _off_, ces erreurs ne sortiraient pas du tout dans le logfile.
 Le fichier de configuration (format TOML) est le suivant :
+
+----
+["PARAMETER"]
+# Globale Validator Einstellungen
+# Validierung generell ausschalten
+# on/off
+validation="on"
+
+["Auengebiete_KB1.Auengebiete_KB.Auengebiet_KB1.ObjNummer"]
+# Multiplizitaetpruefung ein/ausschalten bzw. nur als Hinweis.
+# z.B. ob bei MANDATORY ein Wert vorhanden ist, oder nicht bzw.
+# bei BAG/LIST ob die entsprechende Anzahl Strukturelemente vorhanden ist
+# on/warning/off
+multiplicity="warning"
+
+["Auengebiete_KB1.Auengebiete_KB.Auengebiet_KB1.Inkraftsetzungsdatum"]
+# Datentyppruefung ein/ausschalten bzw. nur als Hinweis.
+# z.B. ob eine Zahlenwert innerhalb des Bereichs ist, oder ein 
+# Aufzaehlwert dem Modell entspricht oder die Flaechen eine
+# Gebietseinteilung sind usw.
+# on/warning/off
+type="warning"
+----
+
 
 Si on utilise à nouveau l'outil _iliValidator_, mais en définissant le paramètre _Configuration file_, la validation fonctionne sans erreur :
 
