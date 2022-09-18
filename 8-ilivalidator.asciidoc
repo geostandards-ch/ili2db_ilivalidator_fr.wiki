@@ -130,7 +130,8 @@ Nous allons maintenant utiliser un fichier de configuration dans lequel nous dé
 * Sur l’attribut _Inkraftsetzungsdatum_, type= _warning_: si une valeur attributaire ne respecte pas le type de l’attribut, l’erreur sort en avertissement
 
 En remplaçant _warning_ par _off_, ces erreurs ne sortiraient pas du tout dans le logfile.
-Le fichier de configuration (format TOML) est le suivant :
+
+Le fichier de configuration (format TOML) est un fichier text avec une extension _.ini_. Dans notre exemple, son contenu est le suivant :
 
 ----
 ["PARAMETER"]
