@@ -1,5 +1,5 @@
 ifdef::env-github[]
-:imagesdir: https://github.com/geostandards-ch/ili2db_ilivalidator_de/wiki/images
+:imagesdir: https://github.com/geostandards-ch/ili2db_ilivalidator_fr/wiki/images
 endif::[]
 
 _ilivalidator_ est un programme qui permet de valider qu'un fichier de données INTERLIS (.itf ou .xtf) est conforme avec le modèle INTERLIS (.ili) correspondant.
