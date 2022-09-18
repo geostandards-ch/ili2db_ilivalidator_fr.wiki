@@ -164,6 +164,7 @@ Si on utilise à nouveau l'outil _iliValidator_, mais en définissant le paramè
 
 image::ilivalidator_9.PNG[]
 
+
 image::ilivalidator_10.PNG[]
 
 == Scope of data
