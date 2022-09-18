@@ -97,6 +97,8 @@ Un attribut obligatoire ne peut pas être vide.
 
 Si des erreurs sont détectées, le journal donne quelques détails sur leurs causes et leur emplacement.
 
+Le lien suivant contient des informations supplémenaires sur le type d'erreurs qui peut être rencontré: https://github.com/claeis/ilivalidator/blob/master/docs/ilivalidator.rst#hinweise-zu-fehlermeldungen
+
 == Log File
 
 Pour créer un fichier de log, il faut remplir au moins un des deux champs _Fichier journal_ ou _Fichier Xtflog_.
@@ -106,6 +108,61 @@ image::Image-221121-045110.552.png[]
 Les fichiers de log sont disponibles dans le dossier indiqué une fois la validation terminée :
 
 image::Image-221121-045223.727.png[]
+
+== Fichier de configuration
+
+Le champ _Configuration file_ permet de définir un fichier de configuration qui contient une description des contrôles spécifiques à faire ou à ne pas faire sur des éléments précis du modèle.
+
+Prenons comme exemple le modèle _Auengebiete_KB1.xtf_, dans lequel deux erreurs ont été introduites :
+* L’attribut _ObjNummer_, qui est obligatoire dans le modèle, est renseigné à NULL pour un objet:
+
+image::ilivalidator_6.PNG[]
+
+* L’attribut _Inkraftsetzungsdatum_, qui est de type XMLDate, est remplacé par une valeur non valide _leer_:
+
+image::ilivalidator_7.PNG[]
+
+Avec ces ajouts, l’outil _iliValidator_ fait logiquement ressortir les erreurs suivantes :
+
+image::ilivalidator_8.PNG[]
+
+Nous allons maintenant utiliser un fichier de configuration dans lequel nous définissons deux exceptions pour que ces erreurs ne sortent qu’en _warning_ :
+
+* Sur l’attribut _ObjNummer_, multiplicity = _warning_: les erreurs de la vérification de multiplicité sur cet attribut sortent en avertissement
+* Sur l’attribut _Inkraftsetzungsdatum_, type= _warning_: si une valeur attributaire ne respecte pas le type de l’attribut, l’erreur sort en avertissement
+
+En remplaçant _warning_ par _off_, ces erreurs ne sortiraient pas du tout dans le logfile.
+
+Le fichier de configuration (format TOML) est un fichier text avec une extension _.ini_. Dans notre exemple, son contenu est le suivant :
+
+----
+["PARAMETER"]
+# Globale Validator Einstellungen
+# Validierung generell ausschalten
+# on/off
+validation="on"
+
+["Auengebiete_KB1.Auengebiete_KB.Auengebiet_KB1.ObjNummer"]
+# Multiplizitaetpruefung ein/ausschalten bzw. nur als Hinweis.
+# z.B. ob bei MANDATORY ein Wert vorhanden ist, oder nicht bzw.
+# bei BAG/LIST ob die entsprechende Anzahl Strukturelemente vorhanden ist
+# on/warning/off
+multiplicity="warning"
+
+["Auengebiete_KB1.Auengebiete_KB.Auengebiet_KB1.Inkraftsetzungsdatum"]
+# Datentyppruefung ein/ausschalten bzw. nur als Hinweis.
+# z.B. ob eine Zahlenwert innerhalb des Bereichs ist, oder ein 
+# Aufzaehlwert dem Modell entspricht oder die Flaechen eine
+# Gebietseinteilung sind usw.
+# on/warning/off
+type="warning"
+----
+
+
+Si on utilise à nouveau l'outil _iliValidator_, mais en définissant le paramètre _Configuration file_, la validation fonctionne sans erreur :
+
+image::ilivalidator_9.PNG[]
+image::ilivalidator_10.PNG[]
 
 == Scope of data
 
